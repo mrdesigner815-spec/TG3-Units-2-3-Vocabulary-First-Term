@@ -1,0 +1,3319 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a1544">
+<title>Ajyal Al-Mawaheb Schools — TG3 Units 2 &amp; 3 Vocabulary Bank (First Term)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1544;
+  --navy-mid: #162466;
+  --navy-soft: #eef2ff;
+  --crimson: #c2300a;
+  --crimson-bright: #eb3c0b;
+  --emerald: #039a79;
+  --emerald-dark: #065f46;
+  --emerald-bg: #ecfdf5;
+  --gold: #f4c300;
+  --gold-chip: #fef08a;
+  --gold-border: #eab308;
+  --amber-bg: #fffbeb;
+  --amber-border: #f59e0b;
+  --amber-text: #92400e;
+  --red-bg: #fef2f2;
+  --red-border: #ef4444;
+  --red-text: #991b1b;
+  --ink: #0f172a;
+  --sec: #475569;
+  --muted: #64748b;
+  --line: #cbd5e1;
+  --line-soft: #e2e8f0;
+  --tint: #f1f5f9;
+  --paper: #ffffff;
+  --desk: #e9eef6;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 7px;
+  --shadow-sheet: 0 10px 35px rgba(10, 21, 68, 0.09), 0 2px 8px rgba(10, 21, 68, 0.05);
+  --shadow-card: 0 2px 8px rgba(10, 21, 68, 0.05);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--desk);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* ===== CONFETTI CANVAS ===== */
+#fxCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ===== FLOATING MOTIVATIONAL TOAST ===== */
+#motToast {
+  position: fixed;
+  top: 150px;
+  bottom: auto;
+  right: 20px;
+  max-width: min(400px, calc(100vw - 32px));
+  background: var(--navy);
+  color: #fff;
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: 0 14px 34px rgba(10, 21, 68, 0.32);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 9500;
+  pointer-events: none;
+  transform: translateX(130%);
+  opacity: 0;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  border-left: 5px solid var(--gold);
+}
+#motToast.show { transform: translateX(0); opacity: 1; }
+#motToast.toast-ok { border-left-color: var(--emerald); background: linear-gradient(135deg, #064e3b, #0a1544); }
+#motToast.toast-retry { border-left-color: var(--gold); background: linear-gradient(135deg, #1e293b, #0a1544); }
+#motToast.toast-reveal { border-left-color: var(--crimson-bright); background: linear-gradient(135deg, #3b1820, #0a1544); }
+#motToast img.toast-gif { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: #fff; }
+#motToast .toast-emoji { font-size: 28px; line-height: 1; flex-shrink: 0; }
+#motToast .toast-body { flex: 1; min-width: 0; }
+#motToast .toast-title { font-weight: 800; font-size: 14px; color: #fef08a; margin-bottom: 2px; }
+#motToast .toast-msg { font-size: 13px; line-height: 1.35; color: #f8fafc; }
+
+/* ===== STICKY TOP COMMAND BAR ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10, 21, 68, 0.97);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 4px 16px rgba(10, 21, 68, 0.2);
+}
+.topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.tb-brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 7px;
+  padding: 2px;
+  filter: none !important;
+}
+.tb-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 135px;
+}
+.tb-progress-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tb-progress-track {
+  width: 160px;
+  height: 7px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.tb-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--emerald), #34d399, var(--gold));
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+.tb-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.stat-pill {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.stat-pill.xp { color: #fef08a; }
+.stat-pill.streak { color: #fdba74; }
+.tb-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tb-btn {
+  background: rgba(255,255,255,0.13);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.18s, transform 0.12s;
+  min-height: 36px;
+}
+.tb-btn:hover { background: rgba(255,255,255,0.24); }
+.tb-btn:active { transform: scale(0.97); }
+.tb-btn.primary-report {
+  background: var(--emerald);
+  border-color: #34d399;
+  color: #fff;
+}
+.tb-btn.primary-report:hover { background: #059669; }
+.tb-btn.ai-active {
+  background: #312e81;
+  border-color: #818cf8;
+  color: #e0e7ff;
+}
+.tb-select {
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  min-height: 36px;
+  max-width: min(210px, 46vw);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.tb-select option { color: var(--navy); background: #fff; }
+
+/* ===== MAIN WORKSHEET PAPER CONTAINER ===== */
+.sheet-wrap {
+  max-width: 920px;
+  margin: 18px auto 48px;
+  padding: 0 12px;
+}
+.paper-sheet {
+  background: var(--paper);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sheet);
+  padding: 28px 34px 38px;
+  border: 1px solid #dbe3ef;
+}
+
+/* ===== OFFICIAL AJYAL SCHOOL HEADER ===== */
+.school-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 14px;
+}
+.school-logo {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: none !important;
+}
+.school-titles {
+  flex: 1;
+  min-width: 0;
+}
+.school-name {
+  font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+  margin: 0 0 3px;
+}
+.exam-main-title {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 4px;
+}
+.exam-sub-meta {
+  font-size: 13.5px;
+  color: var(--sec);
+  margin: 0;
+}
+
+/* 4-Color Institutional Bar */
+.quad-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 5px;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 4px 0 16px;
+}
+.quad-bar span:nth-child(1) { background: var(--navy); }
+.quad-bar span:nth-child(2) { background: var(--crimson-bright); }
+.quad-bar span:nth-child(3) { background: var(--emerald); }
+.quad-bar span:nth-child(4) { background: var(--gold); }
+
+/* Student Info Strip */
+.student-strip {
+  background: #f1f5fa;
+  border: 1px solid #d5dfec;
+  border-radius: 11px;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 0.9fr 1.2fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.st-field {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.st-field label {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--navy);
+  white-space: nowrap;
+}
+.st-field input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-bottom: 1.5px solid var(--navy);
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px; /* Prevents iOS Safari zoom */
+  font-weight: 600;
+  color: var(--navy);
+  padding: 2px 4px;
+  outline: none;
+}
+.st-field input:focus {
+  border-bottom-color: var(--emerald);
+  background: rgba(255,255,255,0.65);
+}
+
+/* Mode Toolbar / Filter Notice */
+.mode-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #f8fafc;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 9px 13px;
+  margin-bottom: 22px;
+}
+.mode-tabs { display: none; }
+.filter-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fffbeb;
+  border: 1.5px solid #f59e0b;
+  color: #92400e;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.filter-banner.active { display: flex; }
+
+/* ===== QUESTION SECTION BLOCK ===== */
+.q-section {
+  padding: 8px 0 0;
+  border-bottom: none;
+  scroll-margin-top: var(--bar-h, 105px);
+}
+.q-section.hidden-by-mode { display: none !important; }
+
+.qhead {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.qbadge {
+  flex: 0 0 auto;
+  min-width: 50px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: var(--navy);
+  border: 1.8px solid var(--navy);
+  font-weight: 800;
+  font-size: 14.5px;
+  border-radius: 7px;
+  padding: 0 9px;
+  margin-top: 2px;
+  letter-spacing: 0.3px;
+}
+.qins-wrap {
+  flex: 1;
+  min-width: 0;
+}
+.qins-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qins {
+  font-weight: 800;
+  font-size: 16.5px;
+  color: var(--navy);
+  line-height: 1.38;
+}
+.qnote {
+  font-size: 14px;
+  color: var(--sec);
+  margin: 4px 0 12px 62px;
+  line-height: 1.4;
+}
+
+/* Audio Listen Button */
+.listen-btn {
+  flex: 0 0 auto;
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 1.5px solid #99f6e4;
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.18s ease;
+  min-height: 34px;
+  white-space: nowrap;
+}
+.listen-btn:hover { background: #ccfbf1; border-color: #2dd4bf; }
+.listen-btn.playing {
+  background: var(--emerald);
+  color: #fff;
+  border-color: var(--emerald-dark);
+  box-shadow: 0 0 0 3px rgba(3, 154, 121, 0.22);
+}
+.eq-bars {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.listen-btn.playing .eq-bars { display: inline-flex; }
+.eq-bars i {
+  width: 2.5px;
+  background: currentColor;
+  border-radius: 2px;
+  animation: eqBounce 0.55s infinite ease-in-out alternate;
+}
+.eq-bars i:nth-child(1) { height: 5px; animation-delay: 0s; }
+.eq-bars i:nth-child(2) { height: 11px; animation-delay: 0.15s; }
+.eq-bars i:nth-child(3) { height: 7px; animation-delay: 0.3s; }
+@keyframes eqBounce {
+  from { height: 3px; }
+  to { height: 12px; }
+}
+
+/* ===== COLLAPSIBLE READING PASSAGE BOX ===== */
+.passage-card {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-left: 5px solid var(--navy);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 0 0 14px 0;
+}
+.passage-card summary {
+  cursor: pointer;
+  list-style-position: inside;
+  padding: 6px 4px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.passage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 8px 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #cbd5e1;
+}
+.passage-title {
+  font-weight: 800;
+  font-size: 15.5px;
+  color: var(--navy);
+}
+.passage-body {
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: #1e293b;
+  white-space: pre-line;
+  max-height: 34vh;
+  overflow-y: auto;
+}
+
+/* ===== WORD BANK BOX ===== */
+.wordbank-box {
+  border: 1.6px dashed var(--navy);
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 12px 16px;
+  text-align: center;
+  margin: 0 0 14px 0;
+}
+.wordbank-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.wordbank-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.wb-chip {
+  background: #fff;
+  color: #000;
+  border: 2.2px solid #111827;
+  border-radius: 99px;
+  padding: 7px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  min-height: 40px;
+}
+.wb-chip:hover { background: var(--navy-soft); transform: translateY(-1px); }
+.wb-chip.selected {
+  background: var(--gold-chip);
+  border-color: var(--gold-border);
+  color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.3);
+}
+.wb-chip.used {
+  opacity: 0.42;
+  text-decoration: line-through;
+}
+
+/* ===== INTERACTIVE ITEM CARD (UNIFORM SCREEN-FITTED SIZE) ===== */
+.item-card {
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin-bottom: 0;
+  transition: border-color 0.22s, box-shadow 0.22s, background-color 0.22s;
+  position: relative;
+}
+#questionsContainer .item-card {
+  height: var(--card-h, 440px);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: auto;
+  margin-bottom: 0;
+}
+#questionsContainer .item-card > * { flex-shrink: 0; }
+#questionsContainer .item-card .passage-card,
+#questionsContainer .item-card .wordbank-box { margin-top: 0; }
+.item-card.hidden-by-mode { display: none !important; }
+.item-card:hover { border-color: #cbd5e1; box-shadow: var(--shadow-card); }
+.item-card.state-correct {
+  border-color: var(--emerald);
+  background: linear-gradient(to bottom, #f0fdf9, #ffffff);
+  box-shadow: 0 3px 12px rgba(3, 154, 121, 0.1);
+}
+.item-card.state-revealed {
+  border-color: #f59e0b;
+  background: linear-gradient(to bottom, #fffdf5, #ffffff);
+}
+.item-card.shake { animation: cardShake 0.38s ease; }
+@keyframes cardShake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+}
+
+.item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.item-stem-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+}
+.item-num {
+  font-weight: 800;
+  color: var(--navy);
+  min-width: 24px;
+  font-size: 15.5px;
+}
+.item-stem {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.55;
+  flex: 1;
+}
+.item-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Attempt Dots & Hint Button */
+.attempt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 99px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--sec);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  display: inline-block;
+}
+.dot.used { background: #cbd5e1; }
+.dot.mastered { background: var(--emerald); }
+.dot.failed { background: var(--crimson-bright); }
+
+.hint-btn {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1.5px solid #fcd34d;
+  border-radius: 99px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  transition: all 0.16s;
+}
+.hint-btn:hover { background: #fef3c7; border-color: #f59e0b; }
+.hint-btn:disabled { opacity: 0.45; cursor: default; }
+
+/* ===== MCQ OPTIONS (PURE BLACK TEXT + BOLD DARK BORDERS) ===== */
+.opts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  margin-top: 8px;
+  padding-left: 28px;
+}
+.opt-btn, .opt-btn:disabled {
+  text-align: left;
+  background: #fff;
+  border: 2.8px solid #111827;
+  border-radius: 11px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.4;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-height: 48px;
+  transition: all 0.16s ease;
+}
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--navy);
+  background: #f8fafc;
+  transform: translateY(-1px);
+}
+.opt-btn .opt-let {
+  font-weight: 800;
+  color: #000;
+  min-width: 20px;
+}
+.opt-btn.opt-wrong {
+  background: var(--red-bg);
+  border-color: var(--red-border);
+  color: #000;
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+.opt-btn.opt-wrong .opt-let { color: #000; }
+.opt-btn.opt-correct {
+  background: var(--emerald-bg) !important;
+  border: 2.8px solid var(--emerald) !important;
+  color: var(--emerald-dark) !important;
+  box-shadow: 0 0 0 3px rgba(3, 154, 121, 0.16);
+}
+.opt-btn.opt-correct .opt-let { color: var(--emerald-dark) !important; }
+.opt-btn:disabled { cursor: default; }
+
+/* ===== TRUE / FALSE BRACKET ROW ===== */
+.tf-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.tf-bracket-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1.6px dashed var(--navy);
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.tf-choice {
+  border: 2.8px solid #111827;
+  background: #fff;
+  color: #000;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 7px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  min-height: 40px;
+  transition: all 0.15s;
+}
+.tf-choice:hover:not(:disabled) { border-color: var(--navy); background: var(--navy-soft); }
+.tf-choice.tf-correct {
+  background: var(--emerald);
+  color: #fff;
+  border-color: var(--emerald-dark);
+}
+.tf-choice.tf-wrong {
+  background: var(--red-bg);
+  color: #000;
+  border-color: var(--red-border);
+}
+
+/* ===== 3-COLUMN MATCHING TABLE ===== */
+.match-table-wrap { overflow-x: auto; margin-top: 8px; }
+.match-table { width: 100%; border-collapse: collapse; font-size: 14.8px; }
+.match-table thead th {
+  background: #eef2f8;
+  color: var(--navy);
+  font-weight: 800;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--navy);
+  text-align: left;
+}
+.match-table thead th.mid-col { text-align: center; width: 150px; }
+.match-table tbody td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+.match-bracket-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.match-bracket {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #f8fafc;
+  border: 2.5px solid #111827;
+  border-radius: 8px;
+  padding: 5px 8px;
+  min-width: 112px;
+}
+.match-bracket.locked-ok {
+  background: var(--emerald-bg);
+  border: 2.8px solid var(--emerald);
+  color: var(--emerald-dark);
+}
+.match-bracket.locked-wrong {
+  background: var(--red-bg);
+  border-color: var(--red-border);
+}
+.match-select {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  color: #000;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  min-height: 34px;
+  padding: 2px 6px;
+}
+.match-right-item {
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 7px;
+  transition: background 0.15s;
+}
+.match-right-item:hover { background: #f1f5f9; }
+.match-let { font-weight: 800; color: var(--navy); margin-right: 6px; }
+
+/* ===== INLINE BRACKET BLANKS ===== */
+.fill-prose {
+  font-size: 16px;
+  line-height: 2.15;
+  color: var(--ink);
+  padding-left: 10px;
+}
+.bracket-slot {
+  display: inline-flex;
+  align-items: center;
+  background: #f8fafc;
+  border: 2.5px solid #111827;
+  border-radius: 8px;
+  padding: 2px 8px;
+  margin: 2px 4px;
+  vertical-align: baseline;
+}
+.bracket-slot.slot-active {
+  background: #fef9c3;
+  border-color: var(--gold-border);
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.25);
+}
+.bracket-slot.slot-ok {
+  background: var(--emerald-bg);
+  border: 2.8px solid var(--emerald);
+}
+.bracket-slot.slot-err {
+  background: var(--red-bg);
+  border-color: var(--red-border);
+}
+.bracket-sym {
+  font-weight: 800;
+  color: var(--navy);
+  font-size: 16px;
+  user-select: none;
+}
+.bracket-input {
+  border: none;
+  border-bottom: 1.5px solid var(--navy);
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px; /* Prevents iOS zoom */
+  font-weight: 700;
+  color: #000;
+  text-align: center;
+  padding: 2px 6px;
+  margin: 0 4px;
+  outline: none;
+  min-width: 110px;
+}
+.bracket-input.char-input {
+  min-width: 44px;
+  width: 48px;
+  font-size: 18px;
+  text-transform: lowercase;
+}
+.bracket-input.wide-input {
+  min-width: min(360px, 68vw);
+  text-align: left;
+}
+.bracket-slot.slot-ok .bracket-input {
+  color: var(--emerald-dark);
+  border-bottom-color: transparent;
+}
+
+/* Illustrated Orthography Row */
+.ortho-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-left: 24px;
+}
+.ortho-word-display {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--navy);
+}
+.ortho-img {
+  width: 112px;
+  height: 84px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  background: #fff;
+  padding: 4px;
+}
+.letter-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-left: 24px;
+}
+.letter-tile {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 2.5px solid #111827;
+  background: #f8fafc;
+  color: #000;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.letter-tile:hover { background: var(--navy-soft); border-color: var(--navy); }
+
+/* ===== REARRANGE SENTENCE BUILDERS ===== */
+.rearrange-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  margin: 8px 0 10px 24px;
+}
+.chunk-chip {
+  background: #fff;
+  color: #000;
+  border: 2.5px solid #111827;
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 42px;
+  transition: all 0.15s ease;
+}
+.chunk-chip:hover:not(:disabled) { border-color: var(--navy); transform: translateY(-1px); }
+.chunk-chip.start-word-chip {
+  background: var(--gold-chip) !important;
+  color: var(--navy) !important;
+  border: 2.5px solid var(--gold-border) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.chunk-chip.placed { opacity: 0.32; pointer-events: none; }
+.rearrange-answer-line {
+  min-height: 52px;
+  border: 2.5px solid #111827;
+  background: #fcfdff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0 0 10px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.rearrange-placeholder { color: var(--muted); font-size: 14px; font-style: italic; }
+.placed-chip {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 6px 11px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.placed-chip.start-placed {
+  background: var(--gold-chip);
+  color: var(--navy);
+  border: 1.5px solid var(--gold-border);
+}
+
+/* Action Row */
+.card-action-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-left: 24px;
+}
+.check-btn {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.16s, transform 0.12s;
+}
+.check-btn:hover:not(:disabled) { background: var(--navy-mid); }
+.check-btn:disabled { opacity: 0.45; cursor: default; }
+.clear-btn {
+  background: #f1f5f9;
+  color: var(--sec);
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 8px 13px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 42px;
+}
+
+/* ===== HINT & EXPLANATION DRAWERS ===== */
+.hint-drawer {
+  display: none;
+  margin: 10px 0 4px 24px;
+  background: var(--amber-bg);
+  border: 1.5px solid var(--amber-border);
+  border-left: 5px solid var(--amber-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--amber-text);
+  font-size: 14px;
+  line-height: 1.48;
+}
+.hint-drawer.open { display: block; animation: fadeSlide 0.25s ease; }
+.hint-drawer strong { color: #78350f; }
+
+.explain-drawer {
+  display: none;
+  margin: 10px 0 2px 24px;
+  background: var(--emerald-bg);
+  border: 1.5px solid var(--emerald);
+  border-left: 5px solid var(--emerald);
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: var(--emerald-dark);
+  font-size: 14.2px;
+  line-height: 1.5;
+}
+.explain-drawer.open { display: block; animation: fadeSlide 0.25s ease; }
+.explain-drawer.revealed-mode { background: #f0fdf4; border-color: var(--emerald); }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== ONE-QUESTION-PER-SCREEN STEPPER FOOTER & NEXT ARROW ===== */
+.stepper-nav {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 2px solid var(--line-soft);
+}
+.stepper-nav.active { display: flex; }
+.stepper-nav .next-arrow-btn {
+  min-height: 50px;
+  padding: 10px 26px;
+  font-size: 17px;
+  gap: 10px;
+}
+.next-arrow-btn svg { width: 26px; height: 26px; flex: 0 0 auto; }
+
+body:not(.report-open) #skillsRoadmapSection,
+body:not(.report-open) #diagnosticReportSection { display: none; }
+body.report-open #questionsContainer,
+body.report-open #stepperNav,
+body.report-open .student-strip,
+body.report-open .mode-toolbar { display: none !important; }
+body.past-first:not(.report-open) .student-strip,
+body.past-first:not(.report-open) .mode-toolbar { display: none; }
+#backToQuizBtn { display: none; margin: 8px 0; }
+body.report-open #backToQuizBtn { display: inline-flex; }
+
+/* ===== LIVE SKILLS ROADMAP ===== */
+.smap-header-banner {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: 12px 12px 0 0;
+}
+.smap-table-wrap {
+  overflow-x: auto;
+  border: 1.5px solid var(--navy);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+}
+.smap-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.smap-table th {
+  background: #eef2f8;
+  color: var(--navy);
+  font-weight: 800;
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1.5px solid #cbd5e1;
+}
+.smap-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+.badge-mastered {
+  background: #dcfce7; color: #166534; border: 1px solid #86efac;
+  padding: 3px 9px; border-radius: 99px; font-weight: 800; font-size: 11.5px; white-space: nowrap;
+}
+.badge-developing {
+  background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd;
+  padding: 3px 9px; border-radius: 99px; font-weight: 800; font-size: 11.5px; white-space: nowrap;
+}
+.badge-notmastered {
+  background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;
+  padding: 3px 9px; border-radius: 99px; font-weight: 800; font-size: 11.5px; white-space: nowrap;
+}
+.badge-pending {
+  background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1;
+  padding: 3px 9px; border-radius: 99px; font-weight: 700; font-size: 11.5px; white-space: nowrap;
+}
+
+/* ===== FINAL ENGLISH DIAGNOSTIC & MASTERY REPORT ===== */
+#diagnosticReportSection {
+  margin-top: 26px;
+  scroll-margin-top: 105px;
+  background: #ffffff;
+  border: 2.5px solid var(--navy);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(10, 21, 68, 0.12);
+}
+.rep-hero {
+  background: linear-gradient(135deg, #0a1544 0%, #162466 100%);
+  color: #fff;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 4px solid var(--crimson-bright);
+}
+.rep-hero-left { display: flex; align-items: center; gap: 14px; }
+.rep-hero-left img {
+  width: 60px; height: 60px; background: #fff; border-radius: 12px;
+  padding: 4px; object-fit: contain; filter: none !important;
+}
+.rep-hero-title { font-size: 20px; font-weight: 800; margin: 0 0 3px; }
+.rep-hero-sub { font-size: 13px; color: #cbd5e1; margin: 0; }
+.rep-verdict-pill {
+  padding: 10px 18px; border-radius: 12px; font-weight: 800; font-size: 15px;
+  text-align: center; border: 2px solid rgba(255,255,255,0.35);
+}
+.verdict-mastered { background: #065f46; color: #ecfdf5; border-color: #34d399; }
+.verdict-developing { background: #1e40af; color: #eff6ff; border-color: #93c5fd; }
+.verdict-notmastered { background: #991b1b; color: #fef2f2; border-color: #fca5a5; }
+.rep-body { padding: 22px 26px 28px; }
+.rep-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+.rep-kpi {
+  background: #f8fafc; border: 1.5px solid #dbe3ef; border-radius: 12px;
+  padding: 13px 14px; text-align: center;
+}
+.rep-kpi-val { font-size: 24px; font-weight: 800; color: var(--navy); }
+.rep-kpi-lab { font-size: 12px; font-weight: 700; color: var(--sec); margin-top: 2px; }
+.rep-domain-bars {
+  background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px;
+  padding: 16px 18px; margin-bottom: 22px;
+}
+.rep-sec-title {
+  font-size: 16px; font-weight: 800; color: var(--navy); margin: 0 0 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.domain-row {
+  display: grid; grid-template-columns: 210px 1fr 120px; align-items: center;
+  gap: 12px; margin-bottom: 10px;
+}
+.domain-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.domain-track { height: 12px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+.domain-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+.domain-grade { font-size: 12.5px; font-weight: 800; text-align: right; }
+.rep-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+.rep-panel { border-radius: 12px; padding: 16px 18px; border: 1.5px solid; }
+.rep-panel.strengths { background: #f0fdf4; border-color: #86efac; }
+.rep-panel.weaknesses { background: #fef2f2; border-color: #fca5a5; }
+.rep-panel h4 { margin: 0 0 10px; font-size: 15px; font-weight: 800; }
+.rep-panel.strengths h4 { color: #166534; }
+.rep-panel.weaknesses h4 { color: #991b1b; }
+.rep-list { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
+.rep-list li { margin-bottom: 7px; }
+.rep-action-plan {
+  background: #eff6ff; border: 1.8px solid #93c5fd; border-left: 6px solid #1d4ed8;
+  border-radius: 12px; padding: 16px 20px; margin-bottom: 22px;
+}
+.rep-action-plan h4 { margin: 0 0 10px; color: #1e3a8a; font-size: 15.5px; font-weight: 800; }
+.rep-actions-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+
+/* ===== GOOGLE AI STUDIO MODAL ===== */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(10, 21, 68, 0.6); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9800;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  background: #fff; border-radius: 16px; max-width: 500px; width: 100%; padding: 22px 24px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.28); border-top: 5px solid var(--navy);
+}
+.modal-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 18px; }
+.modal-card p { font-size: 13.5px; color: var(--sec); margin: 0 0 14px; }
+.modal-field { margin-bottom: 12px; }
+.modal-field label { display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.modal-field input, .modal-field select {
+  width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+  font-family: inherit; font-size: 15px;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS (PHONES & IPADS) ===== */
+@media (max-width: 768px) {
+  .sheet-wrap { padding: 0 8px; margin-top: 12px; }
+  .paper-sheet { padding: 16px 12px 26px; border-radius: 12px; overflow-x: hidden; }
+  .item-card { padding: 13px 11px; max-width: 100%; overflow-x: hidden; }
+  #questionsContainer .item-card { overflow-x: hidden; }
+  .item-top { flex-direction: column; gap: 8px; }
+  .item-controls { width: 100%; justify-content: flex-start; }
+  .school-header { gap: 12px; }
+  .school-logo { width: 56px; height: 56px; }
+  .school-name { font-size: 18px; }
+  .exam-main-title { font-size: 13.5px; }
+  .student-strip { grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 12px; }
+  .st-field:first-child { grid-column: 1 / -1; }
+  .qins-top { flex-direction: column; gap: 6px; }
+  .qnote { margin-left: 0; margin-top: 6px; }
+  .opts-grid { grid-template-columns: 1fr; padding-left: 0; }
+  .match-table { font-size: 13px; }
+  .match-table thead th, .match-table tbody td { padding: 8px 6px; }
+  .match-table thead th.mid-col { width: 88px; }
+  .match-bracket { min-width: 74px; padding: 3px 5px; }
+  .bracket-input.wide-input { min-width: 180px; width: 100%; max-width: 62vw; }
+  .rearrange-bank, .rearrange-answer-line, .card-action-bar, .hint-drawer, .explain-drawer, .ortho-row, .letter-tiles {
+    margin-left: 0; padding-left: 0;
+  }
+  .stepper-nav .next-arrow-btn { padding: 10px 18px; }
+  .rep-hero { padding: 16px 14px; }
+  .rep-body { padding: 16px 12px 22px; }
+  .rep-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .rep-two-col { grid-template-columns: 1fr; }
+  .domain-row { grid-template-columns: 1fr; gap: 4px; }
+  .domain-grade { text-align: left; }
+}
+
+@media print {
+  body { background: #fff; }
+  .topbar, .mode-toolbar, #motToast, #fxCanvas, .rep-actions-bar, #stepperNav, #backToQuizBtn { display: none !important; }
+  .sheet-wrap { max-width: 100%; margin: 0; padding: 0; }
+  .paper-sheet { box-shadow: none; border: none; padding: 0; }
+  #questionsContainer .item-card { height: auto; overflow: visible; }
+  .passage-card .passage-body { max-height: none; }
+  .q-section.hide-on-print { display: none !important; }
+  #diagnosticReportSection { border: 1.5px solid var(--navy); box-shadow: none; break-inside: avoid; }
+}
+
+/* ===== 3D VOCABULARY ILLUSTRATION & PICTURE DICTIONARY MODAL ===== */
+.vocab-pic-badge {
+  width: 78px;
+  height: 78px;
+  flex: 0 0 78px;
+  object-fit: contain;
+  background: linear-gradient(145deg, #ffffff, #f1f5f9);
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 4px 12px rgba(10, 21, 68, 0.08);
+}
+.ortho-img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: linear-gradient(145deg, #ffffff, #f1f5f9);
+  padding: 6px;
+  box-shadow: 0 4px 12px rgba(10, 21, 68, 0.08);
+}
+.tb-btn.dict-btn {
+  background: #f4c300;
+  color: #0a1544;
+  border-color: #fde047;
+  font-weight: 800;
+}
+.tb-btn.dict-btn:hover { background: #fde047; }
+.dict-modal-card {
+  background: #fff;
+  border-radius: 16px;
+  max-width: 920px;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+  border-top: 5px solid var(--navy);
+}
+.dict-modal-head {
+  padding: 16px 20px;
+  border-bottom: 1.5px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dict-tabs {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dict-tab {
+  border: 2px solid #111827;
+  background: #fff;
+  color: #000;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.dict-tab.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.dict-grid {
+  padding: 16px 20px 22px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 12px;
+}
+.dict-card {
+  border: 2px solid #111827;
+  border-radius: 13px;
+  padding: 12px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.dict-card img {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  object-fit: contain;
+  background: #f8fafc;
+  border-radius: 11px;
+  padding: 4px;
+  border: 1px solid var(--line-soft);
+}
+.dict-card-body { flex: 1; min-width: 0; }
+.dict-word { font-size: 15.5px; font-weight: 800; color: #000; line-height: 1.25; }
+.dict-meta { font-size: 11.5px; font-weight: 700; color: var(--sec); margin: 2px 0 4px; }
+.dict-meaning { font-size: 12.8px; color: #1e293b; line-height: 1.35; margin-bottom: 6px; }
+@media (max-width: 768px) {
+  .vocab-pic-badge { width: 64px; height: 64px; flex: 0 0 64px; }
+  .dict-grid { grid-template-columns: 1fr; padding: 12px; }
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="fxCanvas"></canvas>
+
+<!-- Motivational Visual + Audio Toast -->
+<div id="motToast" role="status" aria-live="polite">
+  <img id="toastGif" class="toast-gif" alt="" style="display:none">
+  <span id="toastEmoji" class="toast-emoji">🌟</span>
+  <div class="toast-body">
+    <div id="toastTitle" class="toast-title">Brilliant!</div>
+    <div id="toastMsg" class="toast-msg">Outstanding work!</div>
+  </div>
+</div>
+
+<!-- Sticky Top Navigation & Gamified Progress Bar -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-brand">
+      <img id="topLogoImg" alt="Ajyal Logo">
+      <div class="tb-progress-wrap">
+        <div class="tb-progress-label">
+          <span>Progress</span>
+          <span id="tbProgText">0 / 0</span>
+        </div>
+        <div class="tb-progress-track">
+          <div id="tbProgFill" class="tb-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tb-stats">
+      <span class="stat-pill xp" title="Experience Points">⭐ <span id="tbXP">0</span> XP</span>
+      <span class="stat-pill streak" title="Current Answer Streak">🔥 <span id="tbStreak">0</span></span>
+    </div>
+
+    <div class="tb-actions">
+      <select id="qJumpSelect" class="tb-select" aria-label="Jump to Question"></select>
+      <button type="button" class="tb-btn dict-btn" onclick="openVocabDict()">📖 3D Words</button>
+      <button type="button" class="tb-btn primary-report" onclick="scrollToReport()">📊 Diagnostic Report</button>
+      <button type="button" id="aiVoiceBtn" class="tb-btn" onclick="openAIModal()">🎙️ AI Voice</button>
+      <button type="button" id="muteBtn" class="tb-btn" onclick="toggleMute()">🔊 Sound On</button>
+    </div>
+  </div>
+</header>
+
+<main class="sheet-wrap">
+  <div class="paper-sheet">
+
+    <!-- Official Ajyal Al-Mawaheb Institutional Header -->
+    <div class="school-header">
+      <img id="mainLogoImg" class="school-logo" alt="Ajyal Al-Mawaheb Schools Logo">
+      <div class="school-titles">
+        <h1 class="school-name" id="hdrSchool">Ajyal Al-Mawaheb Schools</h1>
+        <div class="exam-main-title" id="hdrTitle">English Language — Interactive Question Bank</div>
+        <p class="exam-sub-meta" id="hdrMeta"></p>
+      </div>
+    </div>
+
+    <div class="quad-bar"><span></span><span></span><span></span><span></span></div>
+
+    <!-- Interactive Student Info Strip -->
+    <div class="student-strip">
+      <div class="st-field">
+        <label for="stName">Name</label>
+        <input id="stName" type="text" placeholder="Enter student full name..." oninput="saveStudentInfo()">
+      </div>
+      <div class="st-field">
+        <label for="stClass">Class</label>
+        <input id="stClass" type="text" value="" oninput="saveStudentInfo()">
+      </div>
+      <div class="st-field">
+        <label for="stSec">Sec.</label>
+        <input id="stSec" type="text" placeholder="A / B" oninput="saveStudentInfo()">
+      </div>
+      <div class="st-field">
+        <label for="stDate">Date</label>
+        <input id="stDate" type="text" oninput="saveStudentInfo()">
+      </div>
+    </div>
+
+    <!-- Utility Bar -->
+    <div class="mode-toolbar">
+      <div class="mode-tabs" style="display:none"></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span style="font-size:12.5px;color:var(--sec);font-weight:600;">💡 3 Attempts per question · Smart Hints · Audio Reader</span>
+        <button type="button" class="clear-btn" style="min-height:32px;padding:4px 10px;font-size:12px;" onclick="resetAllProgress()">↺ Reset Sheet</button>
+      </div>
+    </div>
+
+    <div id="weakFilterBanner" class="filter-banner">
+      <span>🎯 Targeted Practice Mode: Showing only questions that need reinforcement!</span>
+      <button type="button" class="check-btn" style="min-height:34px;padding:5px 12px;font-size:12.5px;" onclick="exitWeakFilter()">Show All Questions</button>
+    </div>
+
+    <!-- Dynamic One-Item-Per-Screen Questions Container -->
+    <div id="questionsContainer"></div>
+
+    <!-- Step-by-Step Navigation Bar with Bold Next Arrow -->
+    <div id="stepperNav" class="stepper-nav">
+      <button type="button" id="prevStepBtn" class="clear-btn" onclick="stepSection(-1)">← Back</button>
+      <span id="stepIndicator" style="font-weight:800;color:var(--navy);font-size:14px;">1 / 1</span>
+      <button type="button" id="nextStepBtn" class="check-btn next-arrow-btn" onclick="stepSection(1)"></button>
+    </div>
+
+    <button type="button" id="backToQuizBtn" class="check-btn" onclick="backToQuiz()">← Back to Questions</button>
+
+    <!-- Live Skills Mastery Roadmap -->
+    <section id="skillsRoadmapSection" class="q-section">
+      <div class="qhead">
+        <span class="qbadge" id="roadmapBadge">MAP</span>
+        <div class="qins-wrap">
+          <div class="qins" id="roadmapTitle">Student Skills Mastery Roadmap — Live Competency Tracker</div>
+        </div>
+      </div>
+      <div class="qnote" id="roadmapNote">Automatically updates in real time as you complete each question.</div>
+      <div class="smap-header-banner" id="roadmapBanner">Live Learning &amp; Skills Mastery Roadmap</div>
+      <div class="smap-table-wrap">
+        <table class="smap-table">
+          <thead>
+            <tr>
+              <th>Unit &amp; Lesson</th>
+              <th>Target Learning Skill</th>
+              <th>Questions</th>
+              <th>Score</th>
+              <th>Live Status</th>
+            </tr>
+          </thead>
+          <tbody id="liveRoadmapBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Comprehensive Pure-English Diagnostic & Mastery Report -->
+    <section id="diagnosticReportSection" aria-label="Student Diagnostic Report">
+      <div class="rep-hero">
+        <div class="rep-hero-left">
+          <img id="repLogoImg" alt="Ajyal Logo">
+          <div>
+            <h2 class="rep-hero-title" id="repSchoolTitle">AJYAL AL-MAWAHEB PRIVATE SCHOOLS</h2>
+            <p class="rep-hero-sub" id="repHeroSub">Diagnostic Mastery &amp; Learning Analytics Report</p>
+            <p class="rep-hero-sub" id="repStudentLine" style="color:#fef08a;font-weight:700;margin-top:4px;"></p>
+          </div>
+        </div>
+        <div id="repOverallVerdict" class="rep-verdict-pill verdict-developing">IN PROGRESS</div>
+      </div>
+
+      <div class="rep-body">
+        <div class="rep-kpi-grid">
+          <div class="rep-kpi">
+            <div class="rep-kpi-val" id="kpiAccuracy">0%</div>
+            <div class="rep-kpi-lab">First-Try Mastery Rate</div>
+          </div>
+          <div class="rep-kpi">
+            <div class="rep-kpi-val" id="kpiFinalScore">0 / 0</div>
+            <div class="rep-kpi-lab">Total Assisted Points</div>
+          </div>
+          <div class="rep-kpi">
+            <div class="rep-kpi-val" id="kpiMasteredSkills">0 / 0</div>
+            <div class="rep-kpi-lab">Skills Mastered (≥80%)</div>
+          </div>
+          <div class="rep-kpi">
+            <div class="rep-kpi-val" id="kpiHintsReveals">0 / 0</div>
+            <div class="rep-kpi-lab">Hints Used / Reveals</div>
+          </div>
+        </div>
+
+        <div class="rep-domain-bars">
+          <h3 class="rep-sec-title">📊 Competency Breakdown by Language Domain</h3>
+          <div id="domainBarsContainer"></div>
+        </div>
+
+        <div class="rep-two-col">
+          <div class="rep-panel strengths">
+            <h4>🌟 Demonstrated Strengths (Mastered Skills)</h4>
+            <ul id="repStrengthsList" class="rep-list"></ul>
+          </div>
+          <div class="rep-panel weaknesses">
+            <h4>⚠️ Diagnosed Weaknesses &amp; Why Not Mastered</h4>
+            <ul id="repWeaknessesList" class="rep-list"></ul>
+          </div>
+        </div>
+
+        <div class="rep-action-plan">
+          <h4>🚀 Personalized Intensive Action Plan — What to Focus On Next</h4>
+          <ol id="repActionList" class="rep-list" style="color:#1e293b;font-weight:500;"></ol>
+        </div>
+
+        <h3 class="rep-sec-title">📋 Detailed Skill-by-Skill Mastery &amp; Root-Cause Diagnostic Table</h3>
+        <div class="smap-table-wrap" style="border-top:1.5px solid var(--navy);border-radius:10px;">
+          <table class="smap-table">
+            <thead>
+              <tr>
+                <th>Skill &amp; Reference</th>
+                <th>Mastery Verdict</th>
+                <th>Accuracy</th>
+                <th>Diagnostic Analysis (Why Mastered / Why Not Mastered)</th>
+              </tr>
+            </thead>
+            <tbody id="repDetailedTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="rep-actions-bar">
+          <button type="button" class="check-btn" style="background:var(--emerald);" onclick="practiceWeakQuestions()">🎯 Practice Weak Questions Now</button>
+          <button type="button" class="check-btn" onclick="printReportOnly()">🖨️ Print / Save Official Diagnostic Report (PDF)</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+
+<!-- 3D Visual Vocabulary Picture Dictionary Modal -->
+<div id="vocabDictModal" class="modal-backdrop" onclick="if(event.target===this)closeVocabDict()">
+  <div class="dict-modal-card">
+    <div class="dict-modal-head">
+      <div>
+        <h3 style="margin:0;color:var(--navy);font-size:18px;">📖 3D Vocabulary Picture Dictionary (Units 2 &amp; 3)</h3>
+        <div style="font-size:12.5px;color:var(--sec);font-weight:600;">Short English meanings · Syllables · 3D pictures · Pronunciation audio</div>
+      </div>
+      <div class="dict-tabs">
+        <button type="button" class="dict-tab active" onclick="renderVocabDict('ALL', this)">All Words</button>
+        <button type="button" class="dict-tab" onclick="renderVocabDict('Unit 2', this)">Unit 2</button>
+        <button type="button" class="dict-tab" onclick="renderVocabDict('Unit 3', this)">Unit 3</button>
+        <button type="button" class="clear-btn" style="min-height:34px;padding:4px 12px;" onclick="closeVocabDict()">✕ Close</button>
+      </div>
+    </div>
+    <div id="vocabDictGrid" class="dict-grid"></div>
+  </div>
+</div>
+
+<!-- Google AI Studio Voice Configuration Modal -->
+<div id="aiModal" class="modal-backdrop" onclick="if(event.target===this)closeAIModal()">
+  <div class="modal-card">
+    <h3>🎙️ Google AI Studio &amp; Neural Voice Engine</h3>
+    <p>Motivational coaching phrases and question readings work <strong>automatically out-of-the-box</strong> on all phones, iPads, and computers using Studio Neural Voices or browser speech. Optionally, connect a live <strong>Google AI Studio API Key</strong> (<code>gemini-2.5-flash-preview-tts</code>) for dynamic Gemini voice synthesis.</p>
+    <div class="modal-field">
+      <label for="aiVoiceSelect">Google AI Studio Persona</label>
+      <select id="aiVoiceSelect">
+        <option value="Kore">Kore (Warm &amp; Encouraging Teacher)</option>
+        <option value="Aoede">Aoede (Expressive &amp; Articulate)</option>
+        <option value="Puck">Puck (Energetic &amp; Cheerful)</option>
+        <option value="Zephyr">Zephyr (Calm &amp; Clear)</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label for="aiKeyInput">Google AI Studio API Key (Optional — starts with AIza...)</label>
+      <input id="aiKeyInput" type="password" placeholder="Leave blank to use built-in Studio Neural Voice...">
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+      <button type="button" class="clear-btn" onclick="testMotivationalVoice()">🔊 Test Voice</button>
+      <button type="button" class="check-btn" onclick="saveAISettings()">Save &amp; Apply</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const BANK_DATA = {"meta": {"storageId": "ajyal_tg3_u2u3_vocab_t1_v1", "school": "Ajyal Al-Mawaheb Schools", "reportSchool": "AJYAL AL-MAWAHEB PRIVATE SCHOOLS", "subject": "English Language", "exam_title": "TG3 Units 2 & 3 — 3D Visual Vocabulary Bank", "grade": "Grade 6", "book": "Top Goal 3", "units": "Units 2 & 3: Lifestyles & Interests (Vocabulary Mastery)", "term": "First Term", "academic_year": "1447-1448 H", "end_text": "Vocabulary Excellence • Ajyal Al-Mawaheb Schools ⭐"}, "vocabDictionary": [{"unit": "Unit 2", "group": "Health & First Aid", "word": "bandage", "pos": "n.", "syl": "ban·dage", "meaning": "A clean strip that covers a cut or injury.", "img": "bandage.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "break", "pos": "v.", "syl": "break", "meaning": "To crack or snap a bone or object.", "img": "break.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "broken", "pos": "adj.", "syl": "bro·ken", "meaning": "Cracked, snapped, or damaged.", "img": "broken.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "burn", "pos": "v./n.", "syl": "burn", "meaning": "To hurt skin with heat or fire.", "img": "burn.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "cut", "pos": "v./n.", "syl": "cut", "meaning": "To slice skin or food with something sharp.", "img": "cut.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "elbow", "pos": "n.", "syl": "el·bow", "meaning": "The middle joint where your arm bends.", "img": "elbow.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "fall over", "pos": "v.", "syl": "fall o·ver", "meaning": "To trip and drop down to the ground.", "img": "fall_over.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "finger", "pos": "n.", "syl": "fin·ger", "meaning": "One of the five long parts on your hand.", "img": "finger.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "hand", "pos": "n.", "syl": "hand", "meaning": "The body part at the end of your arm.", "img": "hand.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "knee", "pos": "n.", "syl": "knee", "meaning": "The middle joint where your leg bends.", "img": "knee.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "knife", "pos": "n.", "syl": "knife", "meaning": "A sharp kitchen tool used for cutting food.", "img": "knife.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "medicine", "pos": "n.", "syl": "med·i·cine", "meaning": "Pills or liquid that help you get well.", "img": "medicine.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "pharmacy", "pos": "n.", "syl": "phar·ma·cy", "meaning": "A shop where people buy medicine.", "img": "pharmacy.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "restaurant", "pos": "n.", "syl": "res·tau·rant", "meaning": "A place where you order and eat meals.", "img": "restaurant.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "soap", "pos": "n.", "syl": "soap", "meaning": "Something you use with water to wash clean.", "img": "soap.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "sore", "pos": "adj.", "syl": "sore", "meaning": "Painful, aching, or tender to touch.", "img": "sore.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "toe", "pos": "n.", "syl": "toe", "meaning": "One of the five small parts on your foot.", "img": "toe.png"}, {"unit": "Unit 2", "group": "Health & First Aid", "word": "X-ray", "pos": "n.", "syl": "X-ray", "meaning": "A special medical photo of your bones.", "img": "xray.png"}, {"unit": "Unit 2", "group": "Food & Kitchen", "word": "bread", "pos": "n.", "syl": "bread", "meaning": "Baked food made from flour and water.", "img": "bread.png"}, {"unit": "Unit 2", "group": "Food & Kitchen", "word": "cereal", "pos": "n.", "syl": "ce·re·al", "meaning": "Crunchy breakfast grain eaten with milk.", "img": "cereal.png"}, {"unit": "Unit 2", "group": "Food & Kitchen", "word": "delicious", "pos": "adj.", "syl": "de·li·cious", "meaning": "Having a very pleasant, yummy taste.", "img": "delicious.png"}, {"unit": "Unit 2", "group": "Food & Kitchen", "word": "egg", "pos": "n.", "syl": "egg", "meaning": "An oval food laid by hens.", "img": "egg.png"}, {"unit": "Unit 2", "group": "Food & Kitchen", "word": "fork", "pos": "n.", "syl": "fork", "meaning": "A metal tool with prongs for eating.", "img": "fork.png"}, {"unit": "Unit 2", "group": "Food & Kitchen", "word": "jam", "pos": "n.", "syl": "jam", "meaning": "Sweet fruit spread put on bread.", "img": "jam.png"}, {"unit": "Unit 2", "group": "Food & Kitchen", "word": "milk", "pos": "n.", "syl": "milk", "meaning": "A healthy white drink from cows.", "img": "milk.png"}, {"unit": "Unit 2", "group": "Food & Kitchen", "word": "olive", "pos": "n.", "syl": "ol·ive", "meaning": "A small green or black fruit used for oil.", "img": "olive.png"}, {"unit": "Unit 2", "group": "Food & Kitchen", "word": "pepper", "pos": "n.", "syl": "pep·per", "meaning": "A dark spice that adds warm flavor.", "img": "pepper.png"}, {"unit": "Unit 2", "group": "Food & Kitchen", "word": "pizza", "pos": "n.", "syl": "piz·za", "meaning": "Flat baked dough topped with sauce and cheese.", "img": "pizza.png"}, {"unit": "Unit 2", "group": "Food & Kitchen", "word": "salt", "pos": "n.", "syl": "salt", "meaning": "White crystals added to season food.", "img": "salt.png"}, {"unit": "Unit 2", "group": "Food & Kitchen", "word": "spoon", "pos": "n.", "syl": "spoon", "meaning": "A round-bowled tool for soup or cereal.", "img": "spoon.png"}, {"unit": "Unit 2", "group": "Food & Kitchen", "word": "strawberry", "pos": "n.", "syl": "straw·ber·ry", "meaning": "A sweet red berry with tiny seeds.", "img": "strawberry.png"}, {"unit": "Unit 2", "group": "Word Families", "word": "cook / cooking", "pos": "v./n.", "syl": "cook·ing", "meaning": "Preparing food using heat.", "img": "cook.png"}, {"unit": "Unit 2", "group": "Word Families", "word": "taste / tasty", "pos": "v./adj.", "syl": "tast·y", "meaning": "Having a good flavor.", "img": "taste.png"}, {"unit": "Unit 2", "group": "Word Families", "word": "help / helpful", "pos": "v./adj.", "syl": "help·ful", "meaning": "Ready to assist and support others.", "img": "help.png"}, {"unit": "Unit 2", "group": "Word Families", "word": "write / writer", "pos": "v./n.", "syl": "writ·er", "meaning": "A person who writes books or stories.", "img": "writer.png"}, {"unit": "Unit 2", "group": "Word Families", "word": "wait / waiter", "pos": "v./n.", "syl": "wait·er", "meaning": "A person who serves meals in a restaurant.", "img": "waiter.png"}, {"unit": "Unit 2", "group": "Word Families", "word": "vegetable / vegetarian", "pos": "n.", "syl": "veg·e·ta·ble", "meaning": "A healthy plant eaten as food.", "img": "vegetable.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "bored", "pos": "adj.", "syl": "bored", "meaning": "Feeling tired because nothing is exciting.", "img": "bored.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "classical", "pos": "adj.", "syl": "clas·si·cal", "meaning": "Formal orchestra music from the past.", "img": "classical.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "concert", "pos": "n.", "syl": "con·cert", "meaning": "A live musical show for an audience.", "img": "concert.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "drum", "pos": "n.", "syl": "drum", "meaning": "A round instrument you hit with sticks.", "img": "drum.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "festival", "pos": "n.", "syl": "fes·ti·val", "meaning": "A joyful public celebration with music.", "img": "festival.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "instrument", "pos": "n.", "syl": "in·stru·ment", "meaning": "An object played to make music.", "img": "instrument.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "invitation", "pos": "n.", "syl": "in·vi·ta·tion", "meaning": "A card asking someone to come to an event.", "img": "invitation.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "jazz", "pos": "n.", "syl": "jazz", "meaning": "Lively music with strong rhythm and saxophone.", "img": "jazz.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "join", "pos": "v.", "syl": "join", "meaning": "To become part of a club or team.", "img": "join.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "member", "pos": "n.", "syl": "mem·ber", "meaning": "A person who belongs to a club or group.", "img": "member.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "online", "pos": "adj./adv.", "syl": "on·line", "meaning": "Connected to or done on the internet.", "img": "online.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "oud", "pos": "n.", "syl": "oud", "meaning": "A pear-shaped traditional Arabic string instrument.", "img": "oud.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "prize", "pos": "n.", "syl": "prize", "meaning": "An award given to the winner.", "img": "prize.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "program", "pos": "n.", "syl": "pro·gram", "meaning": "A planned series of classes or activities.", "img": "program.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "traditional", "pos": "adj.", "syl": "tra·di·tion·al", "meaning": "Passed down from culture and history.", "img": "traditional.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "tune", "pos": "n.", "syl": "tune", "meaning": "A pleasant musical melody.", "img": "tune.png"}, {"unit": "Unit 3", "group": "Music & Events", "word": "violin", "pos": "n.", "syl": "vi·o·lin", "meaning": "A wooden string instrument played with a bow.", "img": "violin.png"}, {"unit": "Unit 3", "group": "Hobbies & Interests", "word": "chess", "pos": "n.", "syl": "chess", "meaning": "A strategy board game for two players.", "img": "chess.png"}, {"unit": "Unit 3", "group": "Hobbies & Interests", "word": "coins", "pos": "n.", "syl": "coins", "meaning": "Small flat round pieces of metal money.", "img": "coins.png"}, {"unit": "Unit 3", "group": "Hobbies & Interests", "word": "collect", "pos": "v.", "syl": "col·lect", "meaning": "To gather and keep special items as a hobby.", "img": "collect.png"}, {"unit": "Unit 3", "group": "Hobbies & Interests", "word": "experiment", "pos": "n.", "syl": "ex·per·i·ment", "meaning": "A scientific test to discover something.", "img": "experiment.png"}, {"unit": "Unit 3", "group": "Hobbies & Interests", "word": "magazine", "pos": "n.", "syl": "mag·a·zine", "meaning": "A colorful booklet with articles and photos.", "img": "magazine.png"}, {"unit": "Unit 3", "group": "Hobbies & Interests", "word": "midday", "pos": "n.", "syl": "mid·day", "meaning": "Twelve o'clock in the middle of the day.", "img": "midday.png"}, {"unit": "Unit 3", "group": "Hobbies & Interests", "word": "midnight", "pos": "n.", "syl": "mid·night", "meaning": "Twelve o'clock in the middle of the night.", "img": "midnight.png"}, {"unit": "Unit 3", "group": "Hobbies & Interests", "word": "poetry", "pos": "n.", "syl": "po·et·ry", "meaning": "Writing made of rhythmic lines and rhymes.", "img": "poetry.png"}, {"unit": "Unit 3", "group": "Hobbies & Interests", "word": "puzzle", "pos": "n.", "syl": "puz·zle", "meaning": "A game of pieces or clues you solve.", "img": "puzzle.png"}, {"unit": "Unit 3", "group": "Hobbies & Interests", "word": "pyramid", "pos": "n.", "syl": "pyr·a·mid", "meaning": "An ancient huge triangular stone monument.", "img": "pyramid.png"}, {"unit": "Unit 3", "group": "Hobbies & Interests", "word": "stamp", "pos": "n.", "syl": "stamp", "meaning": "A small sticky paper placed on mail.", "img": "stamp.png"}, {"unit": "Unit 3", "group": "Word Work (-ion)", "word": "collection", "pos": "n.", "syl": "col·lec·tion", "meaning": "A set of gathered objects like stamps.", "img": "collection.png"}, {"unit": "Unit 3", "group": "Word Work (-ion)", "word": "correction", "pos": "n.", "syl": "cor·rec·tion", "meaning": "A change that fixes a mistake.", "img": "correction.png"}, {"unit": "Unit 3", "group": "Word Work (-ion)", "word": "education", "pos": "n.", "syl": "ed·u·ca·tion", "meaning": "Learning and teaching at school.", "img": "education.png"}, {"unit": "Unit 3", "group": "Word Work (-ion)", "word": "invention", "pos": "n.", "syl": "in·ven·tion", "meaning": "A useful new tool or idea created.", "img": "invention.png"}, {"unit": "Unit 3", "group": "Word Work (-ion)", "word": "reaction", "pos": "n.", "syl": "re·ac·tion", "meaning": "How you respond when something happens.", "img": "reaction.png"}, {"unit": "Unit 3", "group": "Word Work (-ion)", "word": "reflection", "pos": "n.", "syl": "re·flec·tion", "meaning": "An image in a mirror or careful thought.", "img": "reflection.png"}], "skills": [{"id": "S01", "unit": "Unit 2 (SB pp. 22-23)", "domain": "Meaning", "name": "Unit 2 Health & First-Aid Meanings", "questions": "Q1 (6 items)", "masteryGoal": "Understanding short English meanings of health and body vocabulary.", "defaultWhyWeak": "Confusing medical items (bandage, pharmacy, X-ray) or body joints (elbow, knee).", "actionPlan": "Open the 3D Words Dictionary for Unit 2 Health & First Aid and review each word with its 3D picture."}, {"id": "S02", "unit": "Unit 2 (SB pp. 28-30)", "domain": "Meaning", "name": "Unit 2 Food & Kitchen Meanings", "questions": "Q2 (6 items)", "masteryGoal": "Recognizing food items and kitchen utensils by short English definitions.", "defaultWhyWeak": "Mixing kitchen tools (fork, spoon) or breakfast foods (cereal, jam, olive).", "actionPlan": "Practice Unit 2 SB p. 28 Food & Kitchen cards in the 3D Words Dictionary."}, {"id": "S03", "unit": "Unit 3 (SB pp. 34-35)", "domain": "Meaning", "name": "Unit 3 Music & Events Meanings", "questions": "Q3 (6 items)", "masteryGoal": "Identifying instruments, genres, and event words from brief meanings.", "defaultWhyWeak": "Confusing music event words (concert, festival, invitation) or instruments (oud, violin, drum).", "actionPlan": "Review Unit 3 SB pp. 34-35 music poster words with their 3D pictures."}, {"id": "S04", "unit": "Unit 3 (SB p. 40)", "domain": "Meaning", "name": "Unit 3 Hobbies & Time Meanings", "questions": "Q4 (6 items)", "masteryGoal": "Knowing hobby, collection, and midday/midnight meanings accurately.", "defaultWhyWeak": "Mixing midday (12 noon) with midnight (12 night), or confusing hobbies (chess, poetry, experiment).", "actionPlan": "Study Unit 3 SB p. 40 hobby phrases and pair each word with its 3D image."}, {"id": "S05", "unit": "Units 2 & 3", "domain": "Meaning", "name": "Vocabulary Definition Matching", "questions": "Q5 (2 tables)", "masteryGoal": "Matching core Unit 2 & 3 words quickly to concise English meanings.", "defaultWhyWeak": "Needing extra practice linking key nouns (knife, medicine, magazine, stamp) directly to meanings.", "actionPlan": "Drill 4-word meaning matches daily using the 3D Words Dictionary."}, {"id": "S06", "unit": "Unit 2", "domain": "Spelling", "name": "Unit 2 Accurate Word Spelling", "questions": "Q6 (6 items)", "masteryGoal": "Recognizing exact letter order in key Unit 2 words.", "defaultWhyWeak": "Swapping vowels or silent letters in multi-syllable words (pharmacy, strawberry, restaurant, delicious).", "actionPlan": "Practice Look-Say-Cover-Write-Check on pharmacy, bandage, cereal, strawberry, restaurant, delicious."}, {"id": "S07", "unit": "Unit 3", "domain": "Spelling", "name": "Unit 3 Accurate Word Spelling", "questions": "Q7 (6 items)", "masteryGoal": "Recognizing exact spelling in Unit 3 music and hobby words.", "defaultWhyWeak": "Misspelling vowels in longer Unit 3 words (traditional, instrument, experiment, magazine, pyramid).", "actionPlan": "Break Unit 3 words into chunks (tra-di-tion-al, ex-per-i-ment, mag-a-zine) while spelling."}, {"id": "S08", "unit": "Unit 2", "domain": "Missing Letters", "name": "Unit 2 Missing-Letter Orthography", "questions": "Q8 (6 items)", "masteryGoal": "Recalling internal vowels and consonants in Unit 2 words.", "defaultWhyWeak": "Uncertain vowel/consonant recall inside everyday Unit 2 words (knife, elbow, medicine, olive, pepper, spoon).", "actionPlan": "Say each Unit 2 word slowly aloud and match every sound to its missing letter."}, {"id": "S09", "unit": "Unit 3", "domain": "Missing Letters", "name": "Unit 3 Missing-Letter Orthography", "questions": "Q9 (6 items)", "masteryGoal": "Recalling internal vowels and letters in Unit 3 words.", "defaultWhyWeak": "Missing short/long vowels in Unit 3 vocabulary (violin, festival, prize, chess, puzzle, stamp).", "actionPlan": "Review Unit 3 3D flashcards and tap out each letter carefully."}, {"id": "S10", "unit": "Units 2 & 3", "domain": "Rearrange", "name": "Word & Phrase Rearranging", "questions": "Q10 (8 items)", "masteryGoal": "Rebuilding scrambled letters into words and scrambled words into hobby phrases.", "defaultWhyWeak": "Losing syllable order when unscrambling letters or misordering adjective/verb + noun vocabulary phrases.", "actionPlan": "Always start with the yellow highlighted starter chip, then sound out the remaining syllables in order."}, {"id": "S11", "unit": "Units 2 & 3", "domain": "Pronunciation", "name": "Pronunciation, Silent Letters & Syllables", "questions": "Q11 (8 items)", "masteryGoal": "Identifying silent k (knee/knife), ph=/f/, soft c=/s/, vowel sounds, and syllable counts.", "defaultWhyWeak": "Not noticing silent 'k' before 'n', 'ph' sounding like /f/, or miscounting word syllables.", "actionPlan": "Tap the 🔊 Read button on each word and clap once for every syllable (e.g., vi-o-lin = 3 claps)."}, {"id": "S12", "unit": "Units 2 & 3 (SB p. 31, 43)", "domain": "Form", "name": "Word Families, -ion Nouns & Plurals", "questions": "Q12 (10 items)", "masteryGoal": "Forming related words (Word Families, -ion nouns, irregular plurals/participles).", "defaultWhyWeak": "Confusion between verb, noun, and adjective forms (write/writer, taste/tasty, educate/education, knife/knives).", "actionPlan": "Review Word Work on SB p. 31 (Word Families) and SB p. 43 (verbs + -ion -> nouns)."}], "questions": [{"qNum": 1, "audioId": "q01_head", "instruction": "Meaning (Unit 2): Choose the short meaning.", "note": "Health, body parts, and first aid.", "items": [{"type": "mcq", "id": "q1_1", "num": 1, "skillId": "S01", "text": "What does 'bandage' mean?", "options": ["A clean strip that covers a cut", "A sweet red fruit", "A musical string instrument", "A shop for buying books"], "answer": 0, "vocabImage": "vocab/bandage.png", "audioId": "q1_1", "spokenText": "Item 1. What does 'bandage' mean? Option a: A clean strip that covers a cut ... Option b: A sweet red fruit ... Option c: A musical string instrument ... Option d: A shop for buying books", "hint1": "Look at the 3D picture: you stick it over a small cut.", "hint2": "It protects a wound and keeps germs out.", "explanation": "'Bandage' means a clean strip that covers a cut or injury."}, {"type": "mcq", "id": "q1_2", "num": 2, "skillId": "S01", "text": "What does 'pharmacy' mean?", "options": ["A playground for kids", "A shop where people buy medicine", "A room for cooking soup", "A place to watch concerts"], "answer": 1, "vocabImage": "vocab/pharmacy.png", "audioId": "q1_2", "spokenText": "Item 2. What does 'pharmacy' mean? Option a: A playground for kids ... Option b: A shop where people buy medicine ... Option c: A room for cooking soup ... Option d: A place to watch concerts", "hint1": "Where do you go when a doctor writes a medicine list?", "hint2": "Notice the medical cross sign on the 3D building.", "explanation": "'Pharmacy' means a shop where people buy medicine."}, {"type": "mcq", "id": "q1_3", "num": 3, "skillId": "S01", "text": "What does 'elbow' mean?", "options": ["The top of your head", "The middle joint of your arm", "A small part on your foot", "A bone inside your ear"], "answer": 1, "vocabImage": "vocab/elbow.png", "audioId": "q1_3", "spokenText": "Item 3. What does 'elbow' mean? Option a: The top of your head ... Option b: The middle joint of your arm ... Option c: A small part on your foot ... Option d: A bone inside your ear", "hint1": "Bend your arm — which joint is in the middle?", "hint2": "Knee is on your leg; elbow is on your arm.", "explanation": "'Elbow' is the middle joint where your arm bends."}, {"type": "mcq", "id": "q1_4", "num": 4, "skillId": "S01", "text": "What does 'soap' mean?", "options": ["A spice put on eggs", "A drink made from fruit", "Something used with water to wash", "A game played on a board"], "answer": 2, "vocabImage": "vocab/soap.png", "audioId": "q1_4", "spokenText": "Item 4. What does 'soap' mean? Option a: A spice put on eggs ... Option b: A drink made from fruit ... Option c: Something used with water to wash ... Option d: A game played on a board", "hint1": "Look at the bubbles in the 3D picture!", "hint2": "You rub it on your hands with water to get clean.", "explanation": "'Soap' is something you use with water to wash clean."}, {"type": "mcq", "id": "q1_5", "num": 5, "skillId": "S01", "text": "What does 'sore' mean?", "options": ["Feeling happy and strong", "Painful or aching", "Very cold and snowy", "Fast and noisy"], "answer": 1, "vocabImage": "vocab/sore.png", "audioId": "q1_5", "spokenText": "Item 5. What does 'sore' mean? Option a: Feeling happy and strong ... Option b: Painful or aching ... Option c: Very cold and snowy ... Option d: Fast and noisy", "hint1": "When you hurt your finger or throat, how does it feel?", "hint2": "It describes a body part that aches or hurts.", "explanation": "'Sore' means painful, aching, or tender."}, {"type": "mcq", "id": "q1_6", "num": 6, "skillId": "S01", "text": "What does 'X-ray' mean?", "options": ["A bright noon sun", "A special medical photo of bones", "A jar of fruit spread", "A letter sent by email"], "answer": 1, "vocabImage": "vocab/xray.png", "audioId": "q1_6", "spokenText": "Item 6. What does 'X-ray' mean? Option a: A bright noon sun ... Option b: A special medical photo of bones ... Option c: A jar of fruit spread ... Option d: A letter sent by email", "hint1": "Doctors use it to check if a bone is broken.", "hint2": "Look at the blue glowing bones in the 3D picture.", "explanation": "'X-ray' means a special medical photo of your bones."}]}, {"qNum": 2, "audioId": "q02_head", "instruction": "Meaning (Unit 2): Choose the short meaning.", "note": "Food and kitchen tools.", "items": [{"type": "mcq", "id": "q2_1", "num": 1, "skillId": "S02", "text": "What does 'cereal' mean?", "options": ["Crunchy breakfast grain with milk", "A sharp metal cutting tool", "A green leaf from a tree", "A hot spicy sauce"], "answer": 0, "vocabImage": "vocab/cereal.png", "audioId": "q2_1", "spokenText": "Item 1. What does 'cereal' mean? Option a: Crunchy breakfast grain with milk ... Option b: A sharp metal cutting tool ... Option c: A green leaf from a tree ... Option d: A hot spicy sauce", "hint1": "Look at the bowl and spoon in the 3D picture!", "hint2": "People pour cold milk over it in the morning.", "explanation": "'Cereal' is crunchy breakfast grain eaten with milk."}, {"type": "mcq", "id": "q2_2", "num": 2, "skillId": "S02", "text": "What does 'jam' mean?", "options": ["Salty white crystals", "Sweet fruit spread for bread", "A round metal coin", "A cold glass of water"], "answer": 1, "vocabImage": "vocab/jam.png", "audioId": "q2_2", "spokenText": "Item 2. What does 'jam' mean? Option a: Salty white crystals ... Option b: Sweet fruit spread for bread ... Option c: A round metal coin ... Option d: A cold glass of water", "hint1": "Look at the red jar with a strawberry on the label!", "hint2": "You spread it on toast for breakfast.", "explanation": "'Jam' means sweet fruit spread put on bread."}, {"type": "mcq", "id": "q2_3", "num": 3, "skillId": "S02", "text": "What does 'olive' mean?", "options": ["A huge yellow melon", "A baked dough with cheese", "A small green or black fruit", "A sweet chocolate cake"], "answer": 2, "vocabImage": "vocab/olive.png", "audioId": "q2_3", "spokenText": "Item 3. What does 'olive' mean? Option a: A huge yellow melon ... Option b: A baked dough with cheese ... Option c: A small green or black fruit ... Option d: A sweet chocolate cake", "hint1": "Look at the small green fruit in the 3D picture.", "hint2": "People also press it to make healthy cooking oil.", "explanation": "'Olive' is a small green or black fruit used for food and oil."}, {"type": "mcq", "id": "q2_4", "num": 4, "skillId": "S02", "text": "What does 'fork' mean?", "options": ["A round tool for drinking soup", "A metal tool with prongs for eating", "A deep glass drinking cup", "A cloth used to dry hands"], "answer": 1, "vocabImage": "vocab/fork.png", "audioId": "q2_4", "spokenText": "Item 4. What does 'fork' mean? Option a: A round tool for drinking soup ... Option b: A metal tool with prongs for eating ... Option c: A deep glass drinking cup ... Option d: A cloth used to dry hands", "hint1": "It has pointed prongs to pick up food.", "hint2": "Spoon is round for soup; fork has prongs.", "explanation": "'Fork' is a metal tool with prongs for eating."}, {"type": "mcq", "id": "q2_5", "num": 5, "skillId": "S02", "text": "What does 'spoon' mean?", "options": ["A round-bowled tool for soup", "A sharp blade for slicing bread", "A flat plate for dinner", "A bottle for fresh milk"], "answer": 0, "vocabImage": "vocab/spoon.png", "audioId": "q2_5", "spokenText": "Item 5. What does 'spoon' mean? Option a: A round-bowled tool for soup ... Option b: A sharp blade for slicing bread ... Option c: A flat plate for dinner ... Option d: A bottle for fresh milk", "hint1": "Look at the smooth curved bowl at the tip!", "hint2": "You use it to eat soup or cereal.", "explanation": "'Spoon' is a round-bowled tool used for soup or cereal."}, {"type": "mcq", "id": "q2_6", "num": 6, "skillId": "S02", "text": "What does 'delicious' mean?", "options": ["Too salty to eat", "Having a very yummy taste", "Very old and dry", "Hard and difficult to cut"], "answer": 1, "vocabImage": "vocab/delicious.png", "audioId": "q2_6", "spokenText": "Item 6. What does 'delicious' mean? Option a: Too salty to eat ... Option b: Having a very yummy taste ... Option c: Very old and dry ... Option d: Hard and difficult to cut", "hint1": "Look at the smiling face enjoying tasty food!", "hint2": "You say this word when a meal tastes wonderful.", "explanation": "'Delicious' means having a very pleasant, yummy taste."}]}, {"qNum": 3, "audioId": "q03_head", "instruction": "Meaning (Unit 3): Choose the short meaning.", "note": "Music, instruments, and events.", "items": [{"type": "mcq", "id": "q3_1", "num": 1, "skillId": "S03", "text": "What does 'oud' mean?", "options": ["A traditional Arabic string instrument", "A large round metal drum", "A board game with pieces", "A tall desert stone tower"], "answer": 0, "vocabImage": "vocab/oud.png", "audioId": "q3_1", "spokenText": "Item 1. What does 'oud' mean? Option a: A traditional Arabic string instrument ... Option b: A large round metal drum ... Option c: A board game with pieces ... Option d: A tall desert stone tower", "hint1": "It has wooden strings and a pear-shaped body.", "hint2": "It is famous in traditional Saudi and Arabic music.", "explanation": "'Oud' is a traditional Arabic string instrument."}, {"type": "mcq", "id": "q3_2", "num": 2, "skillId": "S03", "text": "What does 'concert' mean?", "options": ["A quiet library room", "A live musical show for people", "A small sticky paper on mail", "A test in a science lab"], "answer": 1, "vocabImage": "vocab/concert.png", "audioId": "q3_2", "spokenText": "Item 2. What does 'concert' mean? Option a: A quiet library room ... Option b: A live musical show for people ... Option c: A small sticky paper on mail ... Option d: A test in a science lab", "hint1": "Musicians stand on stage and play for an audience.", "hint2": "Think of singers and bands performing live.", "explanation": "'Concert' means a live musical show for an audience."}, {"type": "mcq", "id": "q3_3", "num": 3, "skillId": "S03", "text": "What does 'festival' mean?", "options": ["A joyful public celebration", "A quiet afternoon nap", "A broken bone in the arm", "A kitchen tool for salt"], "answer": 0, "vocabImage": "vocab/festival.png", "audioId": "q3_3", "spokenText": "Item 3. What does 'festival' mean? Option a: A joyful public celebration ... Option b: A quiet afternoon nap ... Option c: A broken bone in the arm ... Option d: A kitchen tool for salt", "hint1": "Many people gather outdoors for music and fun!", "hint2": "Look at the festive tent in the 3D picture.", "explanation": "'Festival' means a joyful public celebration with music and events."}, {"type": "mcq", "id": "q3_4", "num": 4, "skillId": "S03", "text": "What does 'prize' mean?", "options": ["A mistake in a test", "An award given to the winner", "A person in a restaurant", "A loud drum beat"], "answer": 1, "vocabImage": "vocab/prize.png", "audioId": "q3_4", "spokenText": "Item 4. What does 'prize' mean? Option a: A mistake in a test ... Option b: An award given to the winner ... Option c: A person in a restaurant ... Option d: A loud drum beat", "hint1": "Look at the golden trophy cup in the 3D picture!", "hint2": "First place receives this reward.", "explanation": "'Prize' means an award given to a winner."}, {"type": "mcq", "id": "q3_5", "num": 5, "skillId": "S03", "text": "What does 'invitation' mean?", "options": ["A card asking you to join an event", "A book of short poems", "A jar of strawberry jam", "A bandage for a finger"], "answer": 0, "vocabImage": "vocab/invitation.png", "audioId": "q3_5", "spokenText": "Item 5. What does 'invitation' mean? Option a: A card asking you to join an event ... Option b: A book of short poems ... Option c: A jar of strawberry jam ... Option d: A bandage for a finger", "hint1": "Look at the envelope in the 3D picture!", "hint2": "It comes from the verb 'invite'.", "explanation": "'Invitation' is a card asking someone to come to an event."}, {"type": "mcq", "id": "q3_6", "num": 6, "skillId": "S03", "text": "What does 'bored' mean?", "options": ["Excited and full of energy", "Feeling tired with nothing fun to do", "Hungry for warm pizza", "Proud of winning a trophy"], "answer": 1, "vocabImage": "vocab/bored.png", "audioId": "q3_6", "spokenText": "Item 6. What does 'bored' mean? Option a: Excited and full of energy ... Option b: Feeling tired with nothing fun to do ... Option c: Hungry for warm pizza ... Option d: Proud of winning a trophy", "hint1": "Look at the yawning 3D face!", "hint2": "You feel this way when nothing interesting is happening.", "explanation": "'Bored' means feeling tired because nothing is exciting."}]}, {"qNum": 4, "audioId": "q04_head", "instruction": "Meaning (Unit 3): Choose the short meaning.", "note": "Hobbies, collections, and times of day.", "items": [{"type": "mcq", "id": "q4_1", "num": 1, "skillId": "S04", "text": "What does 'chess' mean?", "options": ["A strategy board game for two", "A fast running race", "A musical drum show", "A spicy cheese dish"], "answer": 0, "vocabImage": "vocab/chess.png", "audioId": "q4_1", "spokenText": "Item 1. What does 'chess' mean? Option a: A strategy board game for two ... Option b: A fast running race ... Option c: A musical drum show ... Option d: A spicy cheese dish", "hint1": "Look at the 3D game piece!", "hint2": "Players move kings, queens, and pawns on a board.", "explanation": "'Chess' is a strategy board game for two players."}, {"type": "mcq", "id": "q4_2", "num": 2, "skillId": "S04", "text": "What does 'experiment' mean?", "options": ["A colorful photo booklet", "A scientific test to discover facts", "A shiny metal coin", "A quiet summer holiday"], "answer": 1, "vocabImage": "vocab/experiment.png", "audioId": "q4_2", "spokenText": "Item 2. What does 'experiment' mean? Option a: A colorful photo booklet ... Option b: A scientific test to discover facts ... Option c: A shiny metal coin ... Option d: A quiet summer holiday", "hint1": "Look at the 3D science test tube!", "hint2": "Students do this in a science lab.", "explanation": "'Experiment' means a scientific test to discover something."}, {"type": "mcq", "id": "q4_3", "num": 3, "skillId": "S04", "text": "What does 'midday' mean?", "options": ["Twelve o'clock at night", "Twelve o'clock in the middle of the day", "Early in the winter snow", "Late after sunset"], "answer": 1, "vocabImage": "vocab/midday.png", "audioId": "q4_3", "spokenText": "Item 3. What does 'midday' mean? Option a: Twelve o'clock at night ... Option b: Twelve o'clock in the middle of the day ... Option c: Early in the winter snow ... Option d: Late after sunset", "hint1": "'Mid' = middle, 'day' = daytime!", "hint2": "Look at the bright noon sun in the 3D picture.", "explanation": "'Midday' means 12:00 p.m., in the middle of the day."}, {"type": "mcq", "id": "q4_4", "num": 4, "skillId": "S04", "text": "What does 'midnight' mean?", "options": ["Twelve o'clock in the morning sun", "Twelve o'clock in the middle of the night", "Right after breakfast", "A sunny beach afternoon"], "answer": 1, "vocabImage": "vocab/midnight.png", "audioId": "q4_4", "spokenText": "Item 4. What does 'midnight' mean? Option a: Twelve o'clock in the morning sun ... Option b: Twelve o'clock in the middle of the night ... Option c: Right after breakfast ... Option d: A sunny beach afternoon", "hint1": "'Mid' = middle, 'night' = nighttime!", "hint2": "Look at the glowing crescent moon in the 3D picture.", "explanation": "'Midnight' means 12:00 a.m., in the middle of the night."}, {"type": "mcq", "id": "q4_5", "num": 5, "skillId": "S04", "text": "What does 'poetry' mean?", "options": ["Writing with rhythmic lines and rhymes", "Cooking eggs with pepper", "Collecting metal coins", "Playing a loud wooden drum"], "answer": 0, "vocabImage": "vocab/poetry.png", "audioId": "q4_5", "spokenText": "Item 5. What does 'poetry' mean? Option a: Writing with rhythmic lines and rhymes ... Option b: Cooking eggs with pepper ... Option c: Collecting metal coins ... Option d: Playing a loud wooden drum", "hint1": "Look at the 3D scroll for creative writing!", "hint2": "Poems are made of lines that often rhyme.", "explanation": "'Poetry' is writing made of rhythmic lines and rhymes."}, {"type": "mcq", "id": "q4_6", "num": 6, "skillId": "S04", "text": "What does 'pyramid' mean?", "options": ["A modern online laptop", "An ancient huge triangular stone monument", "A small glass jar of jam", "A club membership card"], "answer": 1, "vocabImage": "vocab/pyramid.png", "audioId": "q4_6", "spokenText": "Item 6. What does 'pyramid' mean? Option a: A modern online laptop ... Option b: An ancient huge triangular stone monument ... Option c: A small glass jar of jam ... Option d: A club membership card", "hint1": "Look at the golden triangular monument in the 3D picture!", "hint2": "Ancient Egypt is famous for these giant stone structures.", "explanation": "'Pyramid' is an ancient huge triangular stone monument."}]}, {"qNum": 5, "audioId": "q05_head", "instruction": "Meaning Match: Match each word with its short meaning.", "note": "Choose a letter for each word.", "items": [{"type": "match", "id": "q5_1", "num": 1, "skillId": "S05", "header_left": "Unit 2 Word", "header_mid": "Answer", "header_right": "Short Meaning", "left": ["knife", "medicine", "pepper", "strawberry"], "right": ["A sweet red berry with tiny seeds", "A sharp kitchen tool for cutting", "A dark spice that adds warm flavor", "Pills or liquid that help you heal"], "answer": [1, 3, 2, 0], "vocabImage": "vocab/knife.png", "audioId": "q5_1", "spokenText": "Match Unit 2 words with their short meanings: knife, medicine, pepper, strawberry.", "hint1": "Link each word to its main job: knife cuts, medicine heals, pepper spices food, strawberry is a red berry.", "hint2": "1=b (cutting), 2=d (heal), 3=c (spice), 4=a (red berry).", "explanation": "1→b (knife), 2→d (medicine), 3→c (pepper), 4→a (strawberry)."}, {"type": "match", "id": "q5_2", "num": 2, "skillId": "S05", "header_left": "Unit 3 Word", "header_mid": "Answer", "header_right": "Short Meaning", "left": ["violin", "magazine", "puzzle", "stamp"], "right": ["A game of pieces or clues to solve", "A small sticky paper placed on mail", "A string instrument played with a bow", "A colorful booklet with photos and articles"], "answer": [2, 3, 0, 1], "vocabImage": "vocab/violin.png", "audioId": "q5_2", "spokenText": "Match Unit 3 words with their short meanings: violin, magazine, puzzle, stamp.", "hint1": "Violin uses a bow, magazine has articles, puzzle has pieces to solve, stamp goes on mail.", "hint2": "1=c (bow), 2=d (booklet), 3=a (pieces), 4=b (mail).", "explanation": "1→c (violin), 2→d (magazine), 3→a (puzzle), 4→b (stamp)."}]}, {"qNum": 6, "audioId": "q06_head", "instruction": "Spelling (Unit 2): Choose the correct spelling.", "note": "Look at the 3D picture and pick the right word.", "items": [{"type": "mcq", "id": "q6_1", "num": 1, "skillId": "S06", "text": "Choose the correct spelling (a shop for medicine):", "options": ["farmacy", "pharmacy", "pharmasy", "phermacy"], "answer": 1, "vocabImage": "vocab/pharmacy.png", "audioId": "q6_1", "spokenText": "Item 1. Choose the correct spelling (a shop for medicine): Option a: farmacy ... Option b: pharmacy ... Option c: pharmasy ... Option d: phermacy", "hint1": "Remember: the /f/ sound here is spelled with 'ph'!", "hint2": "Ends with '-macy': p-h-a-r-m-a-c-y.", "explanation": "'pharmacy' is spelled p-h-a-r-m-a-c-y (ph = /f/)."}, {"type": "mcq", "id": "q6_2", "num": 2, "skillId": "S06", "text": "Choose the correct spelling (a clean strip for a cut):", "options": ["bandaje", "bendage", "bandage", "bandige"], "answer": 2, "vocabImage": "vocab/bandage.png", "audioId": "q6_2", "spokenText": "Item 2. Choose the correct spelling (a clean strip for a cut): Option a: bandaje ... Option b: bendage ... Option c: bandage ... Option d: bandige", "hint1": "Starts with 'band' + '-age'!", "hint2": "Spell: b-a-n-d-a-g-e.", "explanation": "'bandage' is spelled b-a-n-d-a-g-e."}, {"type": "mcq", "id": "q6_3", "num": 3, "skillId": "S06", "text": "Choose the correct spelling (sweet red berry):", "options": ["strawbery", "stroberry", "strawberry", "strawburry"], "answer": 2, "vocabImage": "vocab/strawberry.png", "audioId": "q6_3", "spokenText": "Item 3. Choose the correct spelling (sweet red berry): Option a: strawbery ... Option b: stroberry ... Option c: strawberry ... Option d: strawburry", "hint1": "Compound word: 'straw' + 'berry' (with double 'r')!", "hint2": "Spell: s-t-r-a-w-b-e-r-r-y.", "explanation": "'strawberry' combines 'straw' + 'berry' (double 'r')."}, {"type": "mcq", "id": "q6_4", "num": 4, "skillId": "S06", "text": "Choose the correct spelling (breakfast grain):", "options": ["sereal", "cerial", "cereal", "ceareal"], "answer": 2, "vocabImage": "vocab/cereal.png", "audioId": "q6_4", "spokenText": "Item 4. Choose the correct spelling (breakfast grain): Option a: sereal ... Option b: cerial ... Option c: cereal ... Option d: ceareal", "hint1": "Starts with soft 'c' followed by 'e-r-e-a-l'!", "hint2": "Spell: c-e-r-e-a-l.", "explanation": "'cereal' is spelled c-e-r-e-a-l."}, {"type": "mcq", "id": "q6_5", "num": 5, "skillId": "S06", "text": "Choose the correct spelling (a place to eat meals):", "options": ["restorant", "restaurant", "resturant", "restaurunt"], "answer": 1, "vocabImage": "vocab/restaurant.png", "audioId": "q6_5", "spokenText": "Item 5. Choose the correct spelling (a place to eat meals): Option a: restorant ... Option b: restaurant ... Option c: resturant ... Option d: restaurunt", "hint1": "Watch the middle letters: 'rest-au-rant'!", "hint2": "Spell: r-e-s-t-a-u-r-a-n-t.", "explanation": "'restaurant' is spelled r-e-s-t-a-u-r-a-n-t."}, {"type": "mcq", "id": "q6_6", "num": 6, "skillId": "S06", "text": "Choose the correct spelling (very yummy taste):", "options": ["delishus", "delicius", "delicious", "dilicous"], "answer": 2, "vocabImage": "vocab/delicious.png", "audioId": "q6_6", "spokenText": "Item 6. Choose the correct spelling (very yummy taste): Option a: delishus ... Option b: delicius ... Option c: delicious ... Option d: dilicous", "hint1": "Starts with 'de-li-' and ends with '-cious'!", "hint2": "Spell: d-e-l-i-c-i-o-u-s.", "explanation": "'delicious' is spelled d-e-l-i-c-i-o-u-s."}]}, {"qNum": 7, "audioId": "q07_head", "instruction": "Spelling (Unit 3): Choose the correct spelling.", "note": "Look at the 3D picture and pick the right word.", "items": [{"type": "mcq", "id": "q7_1", "num": 1, "skillId": "S07", "text": "Choose the correct spelling (cultural and historic):", "options": ["tradishonal", "traditonal", "traditional", "tradtional"], "answer": 2, "vocabImage": "vocab/traditional.png", "audioId": "q7_1", "spokenText": "Item 1. Choose the correct spelling (cultural and historic): Option a: tradishonal ... Option b: traditonal ... Option c: traditional ... Option d: tradtional", "hint1": "Base word 'tradition' + '-al'!", "hint2": "Spell: t-r-a-d-i-t-i-o-n-a-l.", "explanation": "'traditional' = tradition + al."}, {"type": "mcq", "id": "q7_2", "num": 2, "skillId": "S07", "text": "Choose the correct spelling (object played for music):", "options": ["instrumant", "instrument", "instroment", "instrment"], "answer": 1, "vocabImage": "vocab/instrument.png", "audioId": "q7_2", "spokenText": "Item 2. Choose the correct spelling (object played for music): Option a: instrumant ... Option b: instrument ... Option c: instroment ... Option d: instrment", "hint1": "Break into 3 parts: in + stru + ment!", "hint2": "Spell: i-n-s-t-r-u-m-e-n-t.", "explanation": "'instrument' is spelled i-n-s-t-r-u-m-e-n-t."}, {"type": "mcq", "id": "q7_3", "num": 3, "skillId": "S07", "text": "Choose the correct spelling (a card for an event):", "options": ["envitation", "invitaion", "invitation", "invitetion"], "answer": 2, "vocabImage": "vocab/invitation.png", "audioId": "q7_3", "spokenText": "Item 3. Choose the correct spelling (a card for an event): Option a: envitation ... Option b: invitaion ... Option c: invitation ... Option d: invitetion", "hint1": "From 'invite': drop 'e' and add '-ation'!", "hint2": "Spell: i-n-v-i-t-a-t-i-o-n.", "explanation": "'invitation' is spelled i-n-v-i-t-a-t-i-o-n."}, {"type": "mcq", "id": "q7_4", "num": 4, "skillId": "S07", "text": "Choose the correct spelling (a science lab test):", "options": ["experment", "expariment", "experiment", "experimant"], "answer": 2, "vocabImage": "vocab/experiment.png", "audioId": "q7_4", "spokenText": "Item 4. Choose the correct spelling (a science lab test): Option a: experment ... Option b: expariment ... Option c: experiment ... Option d: experimant", "hint1": "Break into 4 parts: ex + per + i + ment!", "hint2": "Spell: e-x-p-e-r-i-m-e-n-t.", "explanation": "'experiment' is spelled e-x-p-e-r-i-m-e-n-t."}, {"type": "mcq", "id": "q7_5", "num": 5, "skillId": "S07", "text": "Choose the correct spelling (a booklet with photos):", "options": ["magasine", "magazeen", "magazine", "magezine"], "answer": 2, "vocabImage": "vocab/magazine.png", "audioId": "q7_5", "spokenText": "Item 5. Choose the correct spelling (a booklet with photos): Option a: magasine ... Option b: magazeen ... Option c: magazine ... Option d: magezine", "hint1": "Uses 'z' and ends with silent 'e': mag-a-zine!", "hint2": "Spell: m-a-g-a-z-i-n-e.", "explanation": "'magazine' is spelled m-a-g-a-z-i-n-e."}, {"type": "mcq", "id": "q7_6", "num": 6, "skillId": "S07", "text": "Choose the correct spelling (huge stone triangle):", "options": ["piramid", "pyramed", "pyramid", "pyrmid"], "answer": 2, "vocabImage": "vocab/pyramid.png", "audioId": "q7_6", "spokenText": "Item 6. Choose the correct spelling (huge stone triangle): Option a: piramid ... Option b: pyramed ... Option c: pyramid ... Option d: pyrmid", "hint1": "Starts with 'py-' (using 'y', not 'i')!", "hint2": "Spell: p-y-r-a-m-i-d.", "explanation": "'pyramid' is spelled p-y-r-a-m-i-d."}]}, {"qNum": 8, "audioId": "q08_head", "subType": "ortho", "instruction": "Missing Letters (Unit 2): Write the missing letter.", "note": "Tap a letter tile or type it in [ ].", "items": [{"type": "fill", "id": "q8_1", "num": 1, "skillId": "S08", "text": "Sharp kitchen cutting tool:  k n [ ___ ] f e", "image": "vocab/knife.png", "lettersPool": ["a", "e", "i", "o", "u", "n", "k", "r"], "answer": ["i"], "audioId": "q8_1", "spokenText": "Item 1. Sharp kitchen cutting tool. Write the missing letter.", "hint1": "Long /aɪ/ sound before 'fe': kn_fe.", "hint2": "Say 'knife' aloud — the missing vowel is 'i'.", "explanation": "k n [ i ] f e — 'knife' has silent 'k' and long 'i'."}, {"type": "fill", "id": "q8_2", "num": 2, "skillId": "S08", "text": "Middle joint of your arm:  e l b [ ___ ] w", "image": "vocab/elbow.png", "lettersPool": ["a", "e", "i", "o", "u", "w", "l", "b"], "answer": ["o"], "audioId": "q8_2", "spokenText": "Item 2. Middle joint of your arm. Write the missing letter.", "hint1": "Ends with the /oʊ/ sound spelled '-ow'.", "hint2": "el + bow -> the missing letter is 'o'.", "explanation": "e l b [ o ] w — 'elbow' ends in '-ow'."}, {"type": "fill", "id": "q8_3", "num": 3, "skillId": "S08", "text": "Pills or syrup to help you heal:  m e d i c [ ___ ] n e", "image": "vocab/medicine.png", "lettersPool": ["a", "e", "i", "o", "u", "c", "n", "s"], "answer": ["i"], "audioId": "q8_3", "spokenText": "Item 3. Pills or syrup to help you heal. Write the missing letter.", "hint1": "med + i + c_ne (same vowel as the first 'i').", "hint2": "Spell: m-e-d-i-c-i-n-e.", "explanation": "m e d i c [ i ] n e — 'medicine' has two 'i's."}, {"type": "fill", "id": "q8_4", "num": 4, "skillId": "S08", "text": "Small green or black fruit:  o l [ ___ ] v e", "image": "vocab/olive.png", "lettersPool": ["a", "e", "i", "o", "u", "v", "l", "s"], "answer": ["i"], "audioId": "q8_4", "spokenText": "Item 4. Small green or black fruit. Write the missing letter.", "hint1": "Two syllables: ol + _ve.", "hint2": "Spell: o-l-i-v-e.", "explanation": "o l [ i ] v e — 'olive' uses 'i' before 've'."}, {"type": "fill", "id": "q8_5", "num": 5, "skillId": "S08", "text": "Dark spice paired with salt:  p e p p [ ___ ] r", "image": "vocab/pepper.png", "lettersPool": ["a", "e", "i", "o", "u", "p", "r", "t"], "answer": ["e"], "audioId": "q8_5", "spokenText": "Item 5. Dark spice paired with salt. Write the missing letter.", "hint1": "Ends in '-er' like water and butter.", "hint2": "pep + per -> the missing vowel is 'e'.", "explanation": "p e p p [ e ] r — 'pepper' ends with '-er'."}, {"type": "fill", "id": "q8_6", "num": 6, "skillId": "S08", "text": "Round tool for soup or cereal:  s p [ ___ ] o n", "image": "vocab/spoon.png", "lettersPool": ["a", "e", "i", "o", "u", "p", "n", "s"], "answer": ["o"], "audioId": "q8_6", "spokenText": "Item 6. Round tool for soup or cereal. Write the missing letter.", "hint1": "The long /uː/ sound uses double 'o' ('oo')!", "hint2": "sp + oo + n -> add the second 'o'.", "explanation": "s p [ o ] o n — 'spoon' is spelled with 'oo'."}]}, {"qNum": 9, "audioId": "q09_head", "subType": "ortho", "instruction": "Missing Letters (Unit 3): Write the missing letter.", "note": "Tap a letter tile or type it in [ ].", "items": [{"type": "fill", "id": "q9_1", "num": 1, "skillId": "S09", "text": "String instrument played with a bow:  v [ ___ ] o l i n", "image": "vocab/violin.png", "lettersPool": ["a", "e", "i", "o", "u", "y", "l", "n"], "answer": ["i"], "audioId": "q9_1", "spokenText": "Item 1. String instrument played with a bow. Write the missing letter.", "hint1": "Starts with 'vi-o-lin' (three syllables).", "hint2": "v + i + o + l + i + n -> missing 'i'.", "explanation": "v [ i ] o l i n — 'violin' begins with 'vi-'."}, {"type": "fill", "id": "q9_2", "num": 2, "skillId": "S09", "text": "Joyful public music celebration:  f e s t [ ___ ] v a l", "image": "vocab/festival.png", "lettersPool": ["a", "e", "i", "o", "u", "v", "l", "t"], "answer": ["i"], "audioId": "q9_2", "spokenText": "Item 2. Joyful public music celebration. Write the missing letter.", "hint1": "Three syllables: fes + t_ + val.", "hint2": "f-e-s-t-i-v-a-l -> the missing vowel is 'i'.", "explanation": "f e s t [ i ] v a l — 'festival' has 'i' after 't'."}, {"type": "fill", "id": "q9_3", "num": 3, "skillId": "S09", "text": "Trophy award for a winner:  p r [ ___ ] z e", "image": "vocab/prize.png", "lettersPool": ["a", "e", "i", "o", "u", "y", "z", "r"], "answer": ["i"], "audioId": "q9_3", "spokenText": "Item 3. Trophy award for a winner. Write the missing letter.", "hint1": "Long /aɪ/ sound with magic 'e' at the end!", "hint2": "p-r-i-z-e -> missing vowel is 'i'.", "explanation": "p r [ i ] z e — 'prize' uses long 'i' + silent 'e'."}, {"type": "fill", "id": "q9_4", "num": 4, "skillId": "S09", "text": "Strategy board game for two:  c h [ ___ ] s s", "image": "vocab/chess.png", "lettersPool": ["a", "e", "i", "o", "u", "s", "h", "c"], "answer": ["e"], "audioId": "q9_4", "spokenText": "Item 4. Strategy board game for two. Write the missing letter.", "hint1": "Short /e/ vowel sound in the middle!", "hint2": "c-h-e-s-s -> missing letter is 'e'.", "explanation": "c h [ e ] s s — 'chess' has short 'e' and double 's'."}, {"type": "fill", "id": "q9_5", "num": 5, "skillId": "S09", "text": "Game of pieces you fit together:  p [ ___ ] z z l e", "image": "vocab/puzzle.png", "lettersPool": ["a", "e", "i", "o", "u", "z", "l", "p"], "answer": ["u"], "audioId": "q9_5", "spokenText": "Item 5. Game of pieces you fit together. Write the missing letter.", "hint1": "Short /ʌ/ vowel sound like 'cup' and 'sun'.", "hint2": "p-u-z-z-l-e -> missing letter is 'u'.", "explanation": "p [ u ] z z l e — 'puzzle' has 'u' before 'zz'."}, {"type": "fill", "id": "q9_6", "num": 6, "skillId": "S09", "text": "Small sticky paper put on letters:  s t [ ___ ] m p", "image": "vocab/stamp.png", "lettersPool": ["a", "e", "i", "o", "u", "m", "p", "t"], "answer": ["a"], "audioId": "q9_6", "spokenText": "Item 6. Small sticky paper put on letters. Write the missing letter.", "hint1": "Short /æ/ sound like 'lamp' and 'camp'!", "hint2": "s-t-a-m-p -> missing letter is 'a'.", "explanation": "s t [ a ] m p — 'stamp' has short vowel 'a'."}]}, {"qNum": 10, "audioId": "q10_head", "instruction": "Rearrange: Put the parts in the right order.", "note": "Start with the yellow chip.", "items": [{"type": "rearrange", "id": "q10_1", "num": 1, "skillId": "S10", "text": "ge / *ban* / da", "answer": "bandage", "vocabImage": "vocab/bandage.png", "joinNoSpace": true, "audioId": "q10_1", "spokenText": "Item 1. Rearrange the parts to spell the word for a clean strip for a cut.", "hint1": "Start with yellow 'ban'. What comes next in ban-da-ge?", "hint2": "Order: ban + da + ge = bandage.", "explanation": "bandage (ban-da-ge) — a clean strip for a cut."}, {"type": "rearrange", "id": "q10_2", "num": 2, "skillId": "S10", "text": "al / *ce* / re", "answer": "cereal", "vocabImage": "vocab/cereal.png", "joinNoSpace": true, "audioId": "q10_2", "spokenText": "Item 2. Rearrange the parts to spell the breakfast food.", "hint1": "Start with yellow 'ce'. Think of breakfast grain!", "hint2": "Order: ce + re + al = cereal.", "explanation": "cereal (ce-re-al) — crunchy breakfast grain."}, {"type": "rearrange", "id": "q10_3", "num": 3, "skillId": "S10", "text": "cert / *con*", "answer": "concert", "vocabImage": "vocab/concert.png", "joinNoSpace": true, "audioId": "q10_3", "spokenText": "Item 3. Rearrange the parts to spell a live musical show.", "hint1": "Start with yellow 'con'. A live music show!", "hint2": "Order: con + cert = concert.", "explanation": "concert (con-cert) — a live musical show."}, {"type": "rearrange", "id": "q10_4", "num": 4, "skillId": "S10", "text": "night / *mid*", "answer": "midnight", "vocabImage": "vocab/midnight.png", "joinNoSpace": true, "audioId": "q10_4", "spokenText": "Item 4. Rearrange the parts to spell 12 o'clock at night.", "hint1": "Start with yellow 'mid'. 12:00 at night!", "hint2": "Order: mid + night = midnight.", "explanation": "midnight (mid-night) — 12 o'clock at night."}, {"type": "rearrange", "id": "q10_5", "num": 5, "skillId": "S10", "text": "online / *playing* / chess", "answer": "playing chess online", "vocabImage": "vocab/chess.png", "joinNoSpace": false, "audioId": "q10_5", "spokenText": "Item 5. Put the words in order: online, playing, chess.", "hint1": "Start with yellow 'playing'. What game do you play?", "hint2": "Order: playing -> chess -> online.", "explanation": "playing chess online."}, {"type": "rearrange", "id": "q10_6", "num": 6, "skillId": "S10", "text": "stamps / *collecting* / old", "answer": "collecting old stamps", "vocabImage": "vocab/stamp.png", "joinNoSpace": false, "audioId": "q10_6", "spokenText": "Item 6. Put the words in order: stamps, collecting, old.", "hint1": "Start with yellow 'collecting'. Put the adjective before the noun!", "hint2": "Order: collecting -> old -> stamps.", "explanation": "collecting old stamps."}, {"type": "rearrange", "id": "q10_7", "num": 7, "skillId": "S10", "text": "experiments / *doing* / science", "answer": "doing science experiments", "vocabImage": "vocab/experiment.png", "joinNoSpace": false, "audioId": "q10_7", "spokenText": "Item 7. Put the words in order: experiments, doing, science.", "hint1": "Start with yellow 'doing'. Which noun comes before 'experiments'?", "hint2": "Order: doing -> science -> experiments.", "explanation": "doing science experiments."}, {"type": "rearrange", "id": "q10_8", "num": 8, "skillId": "S10", "text": "music / *traditional* / oud", "answer": "traditional oud music", "vocabImage": "vocab/oud.png", "joinNoSpace": false, "audioId": "q10_8", "spokenText": "Item 8. Put the words in order: music, traditional, oud.", "hint1": "Start with yellow 'traditional'. Describe the instrument, then 'music'!", "hint2": "Order: traditional -> oud -> music.", "explanation": "traditional oud music."}]}, {"qNum": 11, "audioId": "q11_head", "instruction": "Pronunciation: Listen and choose the right answer.", "note": "Tap 🔊 Read to hear each word clearly.", "items": [{"type": "mcq", "id": "q11_1", "num": 1, "skillId": "S11", "text": "Which letter is SILENT in the word 'knee'?", "options": ["k", "n", "e", "none"], "answer": 0, "vocabImage": "vocab/knee.png", "audioId": "q11_1", "spokenText": "Item 1. Listen to the word: knee. Which letter is silent in knee?", "hint1": "Say 'knee' aloud — you hear /niː/!", "hint2": "Before 'n' at the start of a word, 'k' is silent.", "explanation": "In 'knee' (/niː/), the first letter 'k' is silent."}, {"type": "mcq", "id": "q11_2", "num": 2, "skillId": "S11", "text": "Which pair of words BOTH have a silent 'k'?", "options": ["knee and knife", "kitchen and king", "keep and key", "kick and kite"], "answer": 0, "vocabImage": "vocab/knife.png", "audioId": "q11_2", "spokenText": "Item 2. Which pair of words both have a silent k? Option a: knee and knife. Option b: kitchen and king. Option c: keep and key. Option d: kick and kite.", "hint1": "Look for words starting with 'kn-'!", "hint2": "Say 'knee' and 'knife' — you do not pronounce the 'k'.", "explanation": "Both 'knee' and 'knife' start with silent 'kn-'."}, {"type": "mcq", "id": "q11_3", "num": 3, "skillId": "S11", "text": "In 'pharmacy', what sound do the letters 'ph' make?", "options": ["/p/ as in pizza", "/f/ as in fork", "/b/ as in bread", "/v/ as in violin"], "answer": 1, "vocabImage": "vocab/pharmacy.png", "audioId": "q11_3", "spokenText": "Item 3. Listen: pharmacy. What sound do the letters p h make in pharmacy?", "hint1": "Tap 🔊 Read and listen to the start of 'pharmacy'!", "hint2": "'ph' makes the /f/ sound, just like in 'phone' and 'photo'.", "explanation": "In 'pharmacy' (/ˈfɑːməsi/), 'ph' sounds like /f/."}, {"type": "mcq", "id": "q11_4", "num": 4, "skillId": "S11", "text": "In 'cereal', what sound does the letter 'c' make?", "options": ["/k/ as in cook", "/s/ as in salt", "/tʃ/ as in chess", "/ʃ/ as in shop"], "answer": 1, "vocabImage": "vocab/cereal.png", "audioId": "q11_4", "spokenText": "Item 4. Listen: cereal. What sound does the letter c make in cereal?", "hint1": "When 'c' comes before 'e', it makes a soft sound!", "hint2": "Say 'cereal' and 'salt' — they start with the same /s/ sound.", "explanation": "In 'cereal' (/ˈsɪəriəl/), 'c' before 'e' sounds like /s/."}, {"type": "mcq", "id": "q11_5", "num": 5, "skillId": "S11", "text": "How many syllables are in the word 'violin'?", "options": ["1 syllable", "2 syllables", "3 syllables", "4 syllables"], "answer": 2, "vocabImage": "vocab/violin.png", "audioId": "q11_5", "spokenText": "Item 5. Listen carefully: violin. How many syllables are in the word violin?", "hint1": "Clap as you say it slowly: vi · o · lin!", "hint2": "Count the beats: vi (1) - o (2) - lin (3).", "explanation": "'violin' has 3 syllables: vi·o·lin."}, {"type": "mcq", "id": "q11_6", "num": 6, "skillId": "S11", "text": "How many syllables are in the word 'traditional'?", "options": ["2 syllables", "3 syllables", "4 syllables", "5 syllables"], "answer": 2, "vocabImage": "vocab/traditional.png", "audioId": "q11_6", "spokenText": "Item 6. Listen carefully: traditional. How many syllables are in the word traditional?", "hint1": "Clap each beat: tra · di · tion · al!", "hint2": "Count: tra (1) - di (2) - tion (3) - al (4).", "explanation": "'traditional' has 4 syllables: tra·di·tion·al."}, {"type": "mcq", "id": "q11_7", "num": 7, "skillId": "S11", "text": "Which word has the SAME long /uː/ vowel sound as 'spoon'?", "options": ["soap", "oud", "salt", "sore"], "answer": 1, "vocabImage": "vocab/spoon.png", "audioId": "q11_7", "spokenText": "Item 7. Listen: spoon. Which word has the same vowel sound as spoon? Option a: soap. Option b: oud. Option c: salt. Option d: sore.", "hint1": "Listen to the middle vowel in 'spoon' (/uː/)!", "hint2": "Say 'spoon' and 'oud' (/uːd/) — both have the /uː/ sound.", "explanation": "'spoon' and 'oud' both share the long /uː/ vowel sound."}, {"type": "mcq", "id": "q11_8", "num": 8, "skillId": "S11", "text": "Which word starts with the /tʃ/ sound?", "options": ["chess", "cereal", "concert", "coins"], "answer": 0, "vocabImage": "vocab/chess.png", "audioId": "q11_8", "spokenText": "Item 8. Which word starts with the ch sound? Option a: chess. Option b: cereal. Option c: concert. Option d: coins.", "hint1": "Look for the digraph 'ch' at the beginning!", "hint2": "'ch' in 'chess' makes the /tʃ/ sound like 'chair'.", "explanation": "'chess' starts with the /tʃ/ sound."}]}, {"qNum": 12, "audioId": "q12_head", "instruction": "Word Form: Choose or write the correct word form.", "note": "Word families, -ion nouns, and plurals.", "items": [{"type": "mcq", "id": "q12_1", "num": 1, "skillId": "S12", "text": "Word Family (taste): The warm soup is very ___.", "options": ["taste", "tasty", "tasting", "taster"], "answer": 1, "vocabImage": "vocab/taste.png", "audioId": "q12_1", "spokenText": "Item 1. Word Family (taste): The warm soup is very ___. Option a: taste ... Option b: tasty ... Option c: tasting ... Option d: taster", "hint1": "After 'is very', we need an adjective describing flavor!", "hint2": "taste (verb) -> tasty (adjective).", "explanation": "'tasty' is the adjective form in the 'taste' word family."}, {"type": "mcq", "id": "q12_2", "num": 2, "skillId": "S12", "text": "Word Family (write): A person who writes books is a ___.", "options": ["write", "writing", "writer", "written"], "answer": 2, "vocabImage": "vocab/writer.png", "audioId": "q12_2", "spokenText": "Item 2. Word Family (write): A person who writes books is a ___. Option a: write ... Option b: writing ... Option c: writer ... Option d: written", "hint1": "Add '-er' to a verb to name the person who does it!", "hint2": "write + r -> writer.", "explanation": "'writer' is the person noun from 'write'."}, {"type": "mcq", "id": "q12_3", "num": 3, "skillId": "S12", "text": "Word Family (wait): A person who serves meals is a ___.", "options": ["wait", "waited", "waiting", "waiter"], "answer": 3, "vocabImage": "vocab/waiter.png", "audioId": "q12_3", "spokenText": "Item 3. Word Family (wait): A person who serves meals is a ___. Option a: wait ... Option b: waited ... Option c: waiting ... Option d: waiter", "hint1": "Add '-er' to 'wait' for the restaurant job!", "hint2": "wait + er -> waiter.", "explanation": "'waiter' is the person noun from 'wait'."}, {"type": "mcq", "id": "q12_4", "num": 4, "skillId": "S12", "text": "Word Family (help): My classmate is kind and very ___.", "options": ["help", "helped", "helpful", "helping"], "answer": 2, "vocabImage": "vocab/help.png", "audioId": "q12_4", "spokenText": "Item 4. Word Family (help): My classmate is kind and very ___. Option a: help ... Option b: helped ... Option c: helpful ... Option d: helping", "hint1": "We need an adjective meaning 'full of help'!", "hint2": "help + -ful -> helpful.", "explanation": "'helpful' is the adjective form in the 'help' word family."}, {"type": "mcq", "id": "q12_5", "num": 5, "skillId": "S12", "text": "Word Family (vegetable): Someone who eats no meat is a ___.", "options": ["vegetable", "vegetarian", "vegetation", "veggies"], "answer": 1, "vocabImage": "vocab/vegetarian.png", "audioId": "q12_5", "spokenText": "Item 5. Word Family (vegetable): Someone who eats no meat is a ___. Option a: vegetable ... Option b: vegetarian ... Option c: vegetation ... Option d: veggies", "hint1": "Which word names a PERSON who eats only plant foods?", "hint2": "Ends in '-arian': vegetarian.", "explanation": "'vegetarian' names a person who does not eat meat."}, {"type": "fill", "id": "q12_6", "num": 6, "skillId": "S12", "text": "Make a noun with -ion (educate): Good [ ___ ] builds our future.", "answer": ["education"], "vocabImage": "vocab/education.png", "audioId": "q12_6", "spokenText": "Item 6. Make a noun with -ion (educate): Good blank builds our future.", "hint1": "Drop the final 'e' in 'educate', then add '-ion'!", "hint2": "educat + ion = education.", "explanation": "educate → education (drop 'e' + add '-ion')."}, {"type": "fill", "id": "q12_7", "num": 7, "skillId": "S12", "text": "Make a noun with -ion (collect): Omar has a big stamp [ ___ ].", "answer": ["collection"], "vocabImage": "vocab/collection.png", "audioId": "q12_7", "spokenText": "Item 7. Make a noun with -ion (collect): Omar has a big stamp blank.", "hint1": "Simply add '-ion' to the end of 'collect'!", "hint2": "collect + ion = collection.", "explanation": "collect → collection."}, {"type": "fill", "id": "q12_8", "num": 8, "skillId": "S12", "text": "Make a noun with -ion (reflect): I saw my [ ___ ] in the mirror.", "answer": ["reflection"], "vocabImage": "vocab/reflection.png", "audioId": "q12_8", "spokenText": "Item 8. Make a noun with -ion (reflect): I saw my blank in the mirror.", "hint1": "Add '-ion' directly to 'reflect'!", "hint2": "reflect + ion = reflection.", "explanation": "reflect → reflection."}, {"type": "mcq", "id": "q12_9", "num": 9, "skillId": "S12", "text": "Plural Form: What is the plural of 'strawberry'?", "options": ["strawberrys", "strawberries", "strawberys", "strawberies"], "answer": 1, "vocabImage": "vocab/strawberry.png", "audioId": "q12_9", "spokenText": "Item 9. Plural Form: What is the plural of 'strawberry'? Option a: strawberrys ... Option b: strawberries ... Option c: strawberys ... Option d: strawberies", "hint1": "For consonant + 'y', change 'y' to 'ies'!", "hint2": "strawberr + ies = strawberries.", "explanation": "Nouns ending in consonant + 'y' change to '-ies': strawberries."}, {"type": "mcq", "id": "q12_10", "num": 10, "skillId": "S12", "text": "Plural Form: What is the plural of 'knife'?", "options": ["knifes", "knives", "knivs", "kniveses"], "answer": 1, "vocabImage": "vocab/knife.png", "audioId": "q12_10", "spokenText": "Item 10. Plural Form: What is the plural of 'knife'? Option a: knifes ... Option b: knives ... Option c: knivs ... Option d: kniveses", "hint1": "For '-fe' nouns (like leaf/wife/knife), change 'fe' to 'ves'!", "hint2": "kni + ves = knives.", "explanation": "'knife' changes '-fe' to '-ves' in the plural: knives."}]}]};
+const IS_STANDALONE = false;
+const EMBEDDED_ASSETS = {};
+</script>
+<script>
+(function() {
+  "use strict";
+
+  const META = BANK_DATA.meta || {};
+  const STORAGE_KEY = META.storageId || ("ajyal_qbank_" + (META.book || "en").toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_v1");
+  let state = {
+    student: { name: "", cls: META.grade || "Grade 6", sec: "", date: new Date().toISOString().slice(0, 10) },
+    xp: 0,
+    streak: 0,
+    bestStreak: 0,
+    muted: false,
+    stepIdx: 0,
+    weakFilter: false,
+    aiKey: "",
+    aiVoice: "Kore",
+    items: {}
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      state = Object.assign(state, saved);
+      state.items = saved.items || {};
+    }
+  } catch (e) {}
+
+  function persist() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function getItemState(id) {
+    if (!state.items[id]) {
+      state.items[id] = { attempts: 0, status: "pending", firstTry: false, hintsUsed: 0, userVal: null, wrongLog: [] };
+    }
+    return state.items[id];
+  }
+
+  // Asset Resolver (Standalone Base64 vs Hosted Relative Path)
+  function imgSrc(filename) {
+    if (IS_STANDALONE && EMBEDDED_ASSETS.images && EMBEDDED_ASSETS.images[filename]) {
+      return EMBEDDED_ASSETS.images[filename];
+    }
+    return "assets/images/" + filename;
+  }
+  function sfxSrc(filename) {
+    if (IS_STANDALONE && EMBEDDED_ASSETS.sfx && EMBEDDED_ASSETS.sfx[filename]) {
+      return EMBEDDED_ASSETS.sfx[filename];
+    }
+    return "assets/sfx/" + filename;
+  }
+  function motSrc(clipKey) {
+    if (EMBEDDED_ASSETS.motivational && EMBEDDED_ASSETS.motivational[clipKey]) {
+      return EMBEDDED_ASSETS.motivational[clipKey];
+    }
+    return "assets/motivational/" + clipKey + ".mp3";
+  }
+  function gifSrc(filename) {
+    if (IS_STANDALONE && EMBEDDED_ASSETS.gifs && EMBEDDED_ASSETS.gifs[filename]) {
+      return EMBEDDED_ASSETS.gifs[filename];
+    }
+    return IS_STANDALONE ? "" : ("assets/gifs/" + filename);
+  }
+
+  // ===== AUDIO & GOOGLE AI STUDIO TTS ENGINE =====
+  let activeAudio = null;
+  let activeListenBtn = null;
+  const geminiAudioCache = new Map();
+
+  function stopAllAudio() {
+    if (activeAudio) {
+      try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (e) {}
+      activeAudio = null;
+    }
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    if (activeListenBtn) {
+      activeListenBtn.classList.remove("playing");
+      activeListenBtn = null;
+    }
+  }
+
+  function playSFX(type) {
+    if (state.muted) return;
+    const map = {
+      correct: "sfx_correct_ding.mp3",
+      wrong: "sfx_incorrect_buzz.mp3",
+      fanfare: "fanfare_outro.mp3"
+    };
+    const src = sfxSrc(map[type]);
+    if (!src) return;
+    try {
+      const a = new Audio(src);
+      a.volume = 0.45;
+      a.play().catch(() => {});
+    } catch (e) {}
+  }
+
+  function pcm16Base64ToWavUrl(b64, sampleRate = 24000) {
+    const bin = atob(b64);
+    const pcmLen = bin.length;
+    const buf = new ArrayBuffer(44 + pcmLen);
+    const view = new DataView(buf);
+    const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + pcmLen, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, "data");
+    view.setUint32(40, pcmLen, true);
+    const bytes = new Uint8Array(buf, 44);
+    for (let i = 0; i < pcmLen; i++) bytes[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+  }
+
+  async function speakViaGoogleAIStudio(text, toneInstruction) {
+    if (!state.aiKey || !state.aiKey.trim()) return false;
+    const cacheKey = state.aiVoice + "::" + text;
+    if (geminiAudioCache.has(cacheKey)) {
+      const a = new Audio(geminiAudioCache.get(cacheKey));
+      activeAudio = a;
+      await a.play();
+      return true;
+    }
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=" + encodeURIComponent(state.aiKey.trim());
+    const promptText = toneInstruction ? (toneInstruction + ": " + text) : text;
+    const resp = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: {
+          responseModalities: ["AUDIO"],
+          speechConfig: {
+            voiceConfig: { prebuiltVoiceConfig: { voiceName: state.aiVoice || "Kore" } }
+          }
+        }
+      })
+    });
+    if (!resp.ok) throw new Error("Gemini TTS HTTP " + resp.status);
+    const data = await resp.json();
+    const inline = data.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+    if (!inline || !inline.data) throw new Error("No audio data");
+    const wavUrl = pcm16Base64ToWavUrl(inline.data, 24000);
+    geminiAudioCache.set(cacheKey, wavUrl);
+    const a = new Audio(wavUrl);
+    activeAudio = a;
+    await a.play();
+    return true;
+  }
+
+  function speakViaWebSpeech(text, onEnd) {
+    if (!window.speechSynthesis) { if (onEnd) onEnd(); return; }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-GB";
+    u.rate = 0.95;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const pref = voices.find(v => /Sonia|Google UK English Female|Samantha|Daniel|Ava|Aria/i.test(v.name))
+              || voices.find(v => /^en[-_](GB|US)/i.test(v.lang));
+    if (pref) u.voice = pref;
+    u.onend = () => { if (onEnd) onEnd(); };
+    u.onerror = () => { if (onEnd) onEnd(); };
+    window.speechSynthesis.speak(u);
+  }
+
+  async function playMotivationalClip(clipKey, spokenText, tonePrompt) {
+    if (state.muted) return;
+    stopAllAudio();
+    if (state.aiKey && state.aiKey.trim()) {
+      try {
+        const ok = await speakViaGoogleAIStudio(spokenText, tonePrompt || "Say warmly and enthusiastically");
+        if (ok) return;
+      } catch (e) {}
+    }
+    const src = motSrc(clipKey);
+    if (src) {
+      try {
+        const a = new Audio(src);
+        activeAudio = a;
+        await a.play();
+        return;
+      } catch (e) {}
+    }
+    speakViaWebSpeech(spokenText);
+  }
+
+  window.playQuestionAudio = async function(btn, audioId, spokenText) {
+    if (activeListenBtn === btn && btn.classList.contains("playing")) {
+      stopAllAudio();
+      return;
+    }
+    stopAllAudio();
+    activeListenBtn = btn;
+    btn.classList.add("playing");
+    const finish = () => {
+      if (activeListenBtn === btn) {
+        btn.classList.remove("playing");
+        activeListenBtn = null;
+      }
+    };
+
+    if (state.aiKey && state.aiKey.trim()) {
+      try {
+        const ok = await speakViaGoogleAIStudio(spokenText, "Read clearly at a friendly English teacher pace");
+        if (ok && activeAudio) {
+          activeAudio.onended = finish;
+          return;
+        }
+      } catch (e) {}
+    }
+
+    if (!IS_STANDALONE && audioId) {
+      try {
+        const a = new Audio("assets/audio/" + audioId + ".mp3");
+        activeAudio = a;
+        a.onended = finish;
+        a.onerror = () => speakViaWebSpeech(spokenText, finish);
+        await a.play();
+        return;
+      } catch (e) {}
+    }
+    speakViaWebSpeech(spokenText, finish);
+  };
+
+  // ===== CONFETTI & VISUAL EFFECTS ENGINE =====
+  const canvas = document.getElementById("fxCanvas");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+  let animId = null;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  function launchConfetti(count = 55) {
+    const colors = ["#039a79", "#f4c300", "#eb3c0b", "#0a1544", "#38bdf8", "#a855f7"];
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight * 0.38;
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 4 + Math.random() * 9;
+      particles.push({
+        x: cx + (Math.random() - 0.5) * 140,
+        y: cy + (Math.random() - 0.5) * 60,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 4,
+        size: 6 + Math.random() * 6,
+        color: colors[i % colors.length],
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12,
+        life: 1
+      });
+    }
+    if (!animId) tickParticles();
+  }
+
+  function tickParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.life > 0.02);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.28;
+      p.rot += p.vrot;
+      p.life -= 0.015;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      ctx.restore();
+    }
+    if (particles.length > 0) {
+      animId = requestAnimationFrame(tickParticles);
+    } else {
+      animId = null;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  let toastTimer = null;
+  function showMotivationalToast(kind, title, msg, gifName, emoji) {
+    const el = document.getElementById("motToast");
+    const gifEl = document.getElementById("toastGif");
+    const emEl = document.getElementById("toastEmoji");
+    el.className = "show toast-" + kind;
+    document.getElementById("toastTitle").textContent = title;
+    document.getElementById("toastMsg").textContent = msg;
+    const gUrl = gifName ? gifSrc(gifName) : "";
+    if (gUrl) {
+      gifEl.onerror = () => { gifEl.style.display = "none"; emEl.style.display = "block"; emEl.textContent = emoji || "🌟"; };
+      gifEl.src = gUrl;
+      gifEl.style.display = "block";
+      emEl.style.display = "none";
+    } else {
+      gifEl.style.display = "none";
+      emEl.style.display = "block";
+      emEl.textContent = emoji || "🌟";
+    }
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 4600);
+  }
+
+  const PRAISE_FIRST = [
+    ["praise_1", "Outstanding Work! 🌟", "You nailed it on your very first try! (+10 XP)"],
+    ["praise_2", "Brilliant Job! 🏆", "Your English skills are shining bright today! (+10 XP)"],
+    ["praise_3", "Phenomenal Accuracy! 🚀", "Keep that awesome momentum going! (+10 XP)"],
+    ["praise_4", "Spot On! ⭐", "You understood the grammar and context like a star! (+10 XP)"],
+    ["praise_5", "Superb Thinking! 🎯", "That is 100% correct! (+10 XP)"]
+  ];
+  const PRAISE_PERSIST = [
+    ["praise_persist_1", "Great Persistence! 💪", "You used the clue wisely and got it right!"],
+    ["praise_persist_2", "Well Done! 🌟", "Never giving up is the secret to true mastery!"]
+  ];
+
+  // ===== RENDER INTERACTIVE QUESTION SECTIONS =====
+  const itemLookup = new Map();
+  let totalInteractiveCards = 0;
+
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function renderAttemptDots(st) {
+    const used = st.attempts || 0;
+    const left = Math.max(0, 3 - used);
+    if (st.status === "correct") {
+      return `<span class="attempt-pill" style="background:#dcfce7;border-color:#86efac;color:#166534;">✓ Mastered (${used === 1 ? "1st Try!" : used + " tries"})</span>`;
+    }
+    if (st.status === "revealed") {
+      return `<span class="attempt-pill" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b;">Answer Revealed (3/3 used)</span>`;
+    }
+    let dots = "";
+    for (let i = 0; i < 3; i++) {
+      dots += `<i class="dot ${i < left ? "" : "used"}"></i>`;
+    }
+    return `<span class="attempt-pill">${dots} <span>${left} left</span></span>`;
+  }
+
+  function buildListenBtn(audioId, spokenText, label = "Read") {
+    const safeSpoken = esc(spokenText).replace(/'/g, "&#39;");
+    return `<button type="button" class="listen-btn" onclick="playQuestionAudio(this, '${esc(audioId || "")}', '${safeSpoken}')">
+      <span>🔊 ${label}</span>
+      <span class="eq-bars"><i></i><i></i><i></i></span>
+    </button>`;
+  }
+
+  function resolveSectionPassage(q) {
+    if (q.passage) return { passage: q.passage, primary: q.passage.openOnFirst !== false };
+    if (q.passageRef != null) {
+      const ref = (BANK_DATA.questions || []).find(x => x.qNum === q.passageRef);
+      if (ref && ref.passage) return { passage: ref.passage, primary: false };
+    }
+    // Legacy compatibility: Q4 reuses Q3 passage, Q6 reuses Q5 passage
+    if (q.qNum === 4 || q.qNum === 6) {
+      const ref = (BANK_DATA.questions || []).find(x => x.qNum === (q.qNum === 4 ? 3 : 5));
+      if (ref && ref.passage) return { passage: ref.passage, primary: false };
+    }
+    return { passage: null, primary: false };
+  }
+
+  function isOrthoItem(q, it) {
+    return q.subType === "ortho" || Boolean(it.image) || q.qNum === 19;
+  }
+  function isWordBankSection(q) {
+    return q.subType === "wordbank" || Boolean(q.wordbank);
+  }
+  function isExpansionItem(q, it) {
+    return q.subType === "expansion" || Boolean(it.helper && it.helper.chips) || q.qNum === 18;
+  }
+
+  let selectedWbChip = null;
+
+  function renderAllQuestions() {
+    const container = document.getElementById("questionsContainer");
+    const jumpSel = document.getElementById("qJumpSelect");
+    let html = "";
+    let jumpOpts = `<option value="">📑 Jump to Question...</option>`;
+    totalInteractiveCards = 0;
+    itemLookup.clear();
+
+    for (const q of (BANK_DATA.questions || [])) {
+      if (q.isSkillsMap) continue;
+      jumpOpts += `<option value="qsec_${q.qNum}">Q${q.qNum} — ${esc((q.instruction || "").split(":")[0])}</option>`;
+
+      const qSpoken = `Question ${q.qNum}. ${q.instruction}`;
+      const { passage, primary } = resolveSectionPassage(q);
+      html += `<section class="q-section" id="qsec_${q.qNum}" data-qnum="${q.qNum}" data-open-passage="${primary ? "1" : "0"}">
+        <div class="qhead">
+          <span class="qbadge">Q${q.qNum}</span>
+          <div class="qins-wrap">
+            <div class="qins-top">
+              <div class="qins">${esc(q.instruction)}</div>
+              ${buildListenBtn(q.audioId, qSpoken, "Listen")}
+            </div>
+          </div>
+        </div>
+        ${q.note ? `<div class="qnote">${esc(q.note)}</div>` : ""}`;
+
+      if (passage) {
+        const pSpoken = `${passage.title}. ${passage.text}`;
+        html += `<details class="passage-card">
+          <summary>📖 Tap to show / hide the text</summary>
+          <div class="passage-head">
+            <div class="passage-title">📖 ${esc(passage.title)}</div>
+            ${buildListenBtn(passage.audioId, pSpoken, "Read Passage")}
+          </div>
+          <div class="passage-body">${esc(passage.text)}</div>
+        </details>`;
+      }
+
+      if (q.wordbank && q.wordbank.length) {
+        html += `<div class="wordbank-box" id="wbank_${q.qNum}">
+          <div class="wordbank-title">WORD BANK (Tap a word, then tap a blank [ ___ ] below)</div>
+          <div class="wordbank-chips">
+            ${q.wordbank.map(w => `<button type="button" class="wb-chip" data-word="${esc(w)}" onclick="selectWordBankChip(${q.qNum}, '${esc(w)}', this)">${esc(w)}</button>`).join("")}
+          </div>
+        </div>`;
+      }
+
+      for (const it of (q.items || [])) {
+        itemLookup.set(it.id, { q, it });
+        totalInteractiveCards++;
+        html += renderItemCard(q, it);
+      }
+
+      html += `</section>`;
+    }
+
+    jumpOpts += `<option value="diagnosticReportSection">📊 Final Diagnostic Report</option>`;
+    jumpSel.innerHTML = jumpOpts;
+    jumpSel.onchange = function() {
+      if (!this.value) return;
+      if (this.value.startsWith("qsec_")) {
+        const i = quizCards().findIndex(c => c.closest(".q-section").id === this.value);
+        if (i >= 0) { state.stepIdx = i; showQuiz(); }
+      } else {
+        scrollToReport();
+      }
+      this.value = "";
+    };
+
+    container.innerHTML = html;
+
+    for (const [id] of itemLookup.entries()) {
+      const st = getItemState(id);
+      if (st.status !== "pending" || st.attempts > 0 || st.hintsUsed > 0) {
+        refreshCardUI(id);
+      }
+    }
+  }
+
+  function renderItemCard(q, it) {
+    const st = getItemState(it.id);
+    const locked = st.status === "correct" || st.status === "revealed";
+    let bodyHtml = "";
+
+    if (it.type === "mcq") {
+      const stemFormatted = esc(it.text).replace(/_{3,}/g, '<span style="display:inline-block;min-width:65px;border-bottom:2px solid var(--navy);margin:0 4px;"></span>');
+      bodyHtml = `
+        <div class="item-top">
+          <div class="item-stem-wrap">
+            ${it.vocabImage ? `<img class="vocab-pic-badge" src="${imgSrc(it.vocabImage)}" alt="">` : ""}
+            <span class="item-num">${it.num}.</span>
+            <div class="item-stem">${stemFormatted}</div>
+          </div>
+          <div class="item-controls">
+            <span id="dots_${it.id}">${renderAttemptDots(st)}</span>
+            <button type="button" class="hint-btn" id="hbtn_${it.id}" onclick="triggerHint('${it.id}')" ${locked ? "disabled" : ""}>💡 Hint</button>
+            ${buildListenBtn(it.audioId, it.spokenText || it.text, "Read")}
+          </div>
+        </div>
+        <div class="opts-grid" id="opts_${it.id}">
+          ${it.options.map((opt, oi) => `
+            <button type="button" class="opt-btn" id="opt_${it.id}_${oi}" onclick="submitMCQ('${it.id}', ${oi})">
+              <span class="opt-let">${String.fromCharCode(97 + oi)})</span>
+              <span>${esc(opt)}</span>
+            </button>
+          `).join("")}
+        </div>`;
+    } else if (it.type === "tf") {
+      bodyHtml = `
+        <div class="tf-layout">
+          <div class="item-stem-wrap">
+            <span class="item-num">${it.num}.</span>
+            <div class="item-stem">${esc(it.text)}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="tf-bracket-box" id="tfbox_${it.id}">
+              <span>[</span>
+              <button type="button" class="tf-choice" id="tfT_${it.id}" onclick="submitTF('${it.id}', true)">True</button>
+              <button type="button" class="tf-choice" id="tfF_${it.id}" onclick="submitTF('${it.id}', false)">False</button>
+              <span>]</span>
+            </div>
+            <span id="dots_${it.id}">${renderAttemptDots(st)}</span>
+            <button type="button" class="hint-btn" id="hbtn_${it.id}" onclick="triggerHint('${it.id}')" ${locked ? "disabled" : ""}>💡 Hint</button>
+            ${buildListenBtn(it.audioId, it.spokenText || it.text, "Read")}
+          </div>
+        </div>`;
+    } else if (it.type === "match") {
+      const letters = it.right.map((_, ri) => String.fromCharCode(97 + ri));
+      bodyHtml = `
+        <div class="item-top">
+          <div class="item-stem-wrap">
+            <div class="item-stem" style="color:var(--navy);font-weight:700;">Choose the letters, then tap <strong>Check Match</strong>.</div>
+          </div>
+          <div class="item-controls">
+            <span id="dots_${it.id}">${renderAttemptDots(st)}</span>
+            <button type="button" class="hint-btn" id="hbtn_${it.id}" onclick="triggerHint('${it.id}')" ${locked ? "disabled" : ""}>💡 Hint</button>
+            ${buildListenBtn(it.audioId, it.spokenText || "Match Column A with Column B", "Read")}
+          </div>
+        </div>
+        <div class="match-table-wrap">
+          <table class="match-table">
+            <thead>
+              <tr>
+                <th style="width:42%">${esc(it.header_left || "Column (A)")}</th>
+                <th class="mid-col">${esc(it.header_mid || "Answer")}</th>
+                <th style="width:43%">${esc(it.header_right || "Column (B)")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${it.left.map((lt, li) => `
+                <tr>
+                  <td><strong>${li + 1}.</strong> ${esc(lt)}</td>
+                  <td style="text-align:center;">
+                    <div class="match-bracket-wrap">
+                      <div class="match-bracket" id="mbrk_${it.id}_${li}">
+                        <span class="bracket-sym">[</span>
+                        <select class="match-select" id="msel_${it.id}_${li}" aria-label="Match for item ${li + 1}">
+                          <option value="">—</option>
+                          ${letters.map((L, idx) => `<option value="${idx}">${L}</option>`).join("")}
+                        </select>
+                        <span class="bracket-sym">]</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="match-right-item">
+                      <span class="match-let">${String.fromCharCode(97 + li)})</span> ${esc(it.right[li] || "")}
+                    </div>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+        <div class="card-action-bar" style="padding-left:0;">
+          <button type="button" class="check-btn" id="chk_${it.id}" onclick="submitMatch('${it.id}')">✓ Check Match</button>
+        </div>`;
+    } else if (it.type === "rearrange") {
+      const rawParts = it.text.split(" / ").map(s => s.trim()).filter(Boolean);
+      const chunks = rawParts.filter(p => p !== "." && p !== "?");
+      const endPunct = it.joinNoSpace ? "" : (rawParts.includes("?") ? "?" : (rawParts.includes(".") ? "." : ""));
+      bodyHtml = `
+        <div class="item-top">
+          <div class="item-stem-wrap">
+            ${it.vocabImage ? `<img class="vocab-pic-badge" src="${imgSrc(it.vocabImage)}" alt="">` : ""}
+            <span class="item-num">${it.num}.</span>
+            <div class="item-stem">${it.joinNoSpace ? "Build the word:" : "Build the phrase:"}</div>
+          </div>
+          <div class="item-controls">
+            <span id="dots_${it.id}">${renderAttemptDots(st)}</span>
+            <button type="button" class="hint-btn" id="hbtn_${it.id}" onclick="triggerHint('${it.id}')" ${locked ? "disabled" : ""}>💡 Hint</button>
+            ${buildListenBtn(it.audioId, it.spokenText || it.text, "Read")}
+          </div>
+        </div>
+        <div class="rearrange-bank" id="rbank_${it.id}">
+          ${chunks.map((ch, ci) => {
+            const isStart = /^\*.*\*$|^_.*_$/.test(ch);
+            const clean = ch.replace(/^\*|\*$|^_|_$/g, "");
+            return `<button type="button" class="chunk-chip ${isStart ? "start-word-chip" : ""}" id="rchip_${it.id}_${ci}" data-clean="${esc(clean)}" data-isstart="${isStart ? "1" : "0"}" onclick="tapRearrangeChip('${it.id}', ${ci})">${esc(clean)}</button>`;
+          }).join("")}
+        </div>
+        <div class="rearrange-answer-line" id="rline_${it.id}" data-punct="${endPunct}">
+          <span class="rearrange-placeholder">Tap the phrase chips above to build your sentence here...</span>
+        </div>
+        <div class="card-action-bar">
+          <button type="button" class="check-btn" id="chk_${it.id}" onclick="submitRearrange('${it.id}')">✓ Check Sentence</button>
+          <button type="button" class="clear-btn" id="clr_${it.id}" onclick="clearRearrange('${it.id}')">↺ Clear</button>
+        </div>`;
+    } else if (it.type === "fill") {
+      if (isOrthoItem(q, it)) {
+        const imgFile = (it.image || "").startsWith("vocab/") ? it.image : (it.image || "").split("/").pop();
+        const parts = it.text.split("[ ___ ]");
+        const lettersPool = it.lettersPool || ["a", "e", "i", "o", "u", "l", "r", "n"];
+        bodyHtml = `
+          <div class="item-top">
+            <div class="item-stem-wrap">
+              <span class="item-num">${it.num}.</span>
+              <div class="item-stem">Write the missing letter:</div>
+            </div>
+            <div class="item-controls">
+              <span id="dots_${it.id}">${renderAttemptDots(st)}</span>
+              <button type="button" class="hint-btn" id="hbtn_${it.id}" onclick="triggerHint('${it.id}')" ${locked ? "disabled" : ""}>💡 Hint</button>
+              ${buildListenBtn(it.audioId, it.spokenText || it.text, "Read")}
+            </div>
+          </div>
+          <div class="ortho-row">
+            <div>
+              <div class="ortho-word-display">
+                ${esc(parts[0])}
+                <span class="bracket-slot" id="slot_${it.id}_0">
+                  <span class="bracket-sym">[</span>
+                  <input type="text" maxlength="2" class="bracket-input char-input" id="finp_${it.id}_0" placeholder="?" autocomplete="off" autocapitalize="none" onkeydown="if(event.key==='Enter')submitFill('${it.id}')">
+                  <span class="bracket-sym">]</span>
+                </span>
+                ${esc(parts[1] || "")}
+              </div>
+              <div class="letter-tiles" style="padding-left:0;">
+                ${lettersPool.map(L => `<button type="button" class="letter-tile" onclick="tapOrthoLetter('${it.id}', '${L}')">${L}</button>`).join("")}
+              </div>
+            </div>
+            ${imgFile ? `<img class="ortho-img" src="${imgSrc(imgFile)}" alt="" onerror="this.style.display='none'">` : ""}
+          </div>
+          <div class="card-action-bar">
+            <button type="button" class="check-btn" id="chk_${it.id}" onclick="submitFill('${it.id}')">✓ Check Letter</button>
+          </div>`;
+      } else {
+        const segments = it.text.split("[ ___ ]");
+        const isWide = isExpansionItem(q, it);
+        const isWB = isWordBankSection(q);
+        let inlineHtml = "";
+        for (let si = 0; si < segments.length; si++) {
+          inlineHtml += esc(segments[si]);
+          if (si < segments.length - 1) {
+            inlineHtml += `<span class="bracket-slot" id="slot_${it.id}_${si}" onclick="handleBlankSlotTap('${it.id}', ${si}, ${q.qNum})">
+              <span class="bracket-sym">[</span>
+              <input type="text" class="bracket-input ${isWide ? "wide-input" : ""}" id="finp_${it.id}_${si}" placeholder="${isWB ? "tap or type..." : "type answer..."}" autocomplete="off" autocapitalize="none" onkeydown="if(event.key==='Enter')submitFill('${it.id}')">
+              <span class="bracket-sym">]</span>
+            </span>`;
+          }
+        }
+        let helperChipsHtml = "";
+        if (isWide && it.helper && it.helper.chips) {
+          helperChipsHtml = `<div style="margin:8px 0 4px 24px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span style="font-size:12.5px;font-weight:700;color:var(--sec);">🧩 Quick Phrase Helper (tap to insert, or type your own!):</span>
+            ${it.helper.chips.map(ch => `<button type="button" class="wb-chip" style="padding:4px 11px;font-size:13px;min-height:32px;" onclick="appendExpansionChip('${it.id}', '${esc(ch)}')">+ ${esc(ch)}</button>`).join("")}
+          </div>`;
+        }
+        bodyHtml = `
+          <div class="item-top">
+            <div class="item-stem-wrap">
+              ${it.vocabImage ? `<img class="vocab-pic-badge" src="${imgSrc(it.vocabImage)}" alt="">` : ""}
+              ${isWB ? "" : `<span class="item-num">${it.num}.</span>`}
+              <div class="fill-prose" style="${isWB ? "padding-left:0;" : ""}">${inlineHtml}</div>
+            </div>
+            <div class="item-controls">
+              <span id="dots_${it.id}">${renderAttemptDots(st)}</span>
+              <button type="button" class="hint-btn" id="hbtn_${it.id}" onclick="triggerHint('${it.id}')" ${locked ? "disabled" : ""}>💡 Hint</button>
+              ${buildListenBtn(it.audioId, it.spokenText || it.text, "Read")}
+            </div>
+          </div>
+          ${helperChipsHtml}
+          <div class="card-action-bar">
+            <button type="button" class="check-btn" id="chk_${it.id}" onclick="submitFill('${it.id}')">✓ Check Answer</button>
+            ${isWide || isWB ? `<button type="button" class="clear-btn" id="clr_${it.id}" onclick="clearFillInputs('${it.id}', ${segments.length - 1})">↺ Clear</button>` : ""}
+          </div>`;
+      }
+    }
+
+    return `<div class="item-card" id="card_${it.id}">
+      ${bodyHtml}
+      <div class="hint-drawer" id="hint_${it.id}"></div>
+      <div class="explain-drawer" id="exp_${it.id}"></div>
+    </div>`;
+  }
+
+  // ===== INTERACTION HANDLERS & 3-ATTEMPT GRADING ENGINE =====
+  window.triggerHint = function(itemId, silent = false) {
+    const entry = itemLookup.get(itemId);
+    if (!entry) return;
+    const st = getItemState(itemId);
+    if (st.status === "correct" || st.status === "revealed") return;
+    st.hintsUsed = Math.min(2, (st.hintsUsed || 0) + 1);
+    persist();
+    const hBox = document.getElementById("hint_" + itemId);
+    if (st.hintsUsed === 1) {
+      hBox.innerHTML = `<strong>💡 Hint 1:</strong> ${esc(entry.it.hint1)} <button type="button" style="margin-left:8px;background:#fde68a;border:1px solid #d97706;border-radius:6px;padding:2px 8px;font-weight:700;cursor:pointer;font-size:12px;" onclick="triggerHint('${itemId}')">Need Deeper Hint?</button>`;
+    } else {
+      hBox.innerHTML = `<strong>💡 Hint 1:</strong> ${esc(entry.it.hint1)}<br><strong>🔑 Guided Hint 2:</strong> ${esc(entry.it.hint2)}`;
+    }
+    hBox.classList.add("open");
+    if (!silent) {
+      playMotivationalClip("hint_open", "Here is a smart hint to guide your thinking! " + (st.hintsUsed === 1 ? entry.it.hint1 : entry.it.hint2), "Say helpfully and warmly");
+    }
+    updateLiveAnalytics();
+  };
+
+  function handleCorrect(itemId) {
+    const st = getItemState(itemId);
+    st.status = "correct";
+    st.firstTry = (st.attempts === 1 && (st.hintsUsed || 0) === 0);
+    const gainedXP = st.attempts === 1 ? 10 : (st.attempts === 2 ? 7 : 4);
+    state.xp += gainedXP;
+    state.streak += 1;
+    if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+    persist();
+
+    playSFX("correct");
+    launchConfetti(state.streak >= 3 ? 80 : 45);
+
+    if (state.streak === 3) {
+      showMotivationalToast("ok", "🔥 3-in-a-Row Streak!", "Amazing! Three correct answers in a row! (+" + gainedXP + " XP)", "feedback_star.gif", "🔥");
+      playMotivationalClip("streak_3", "Amazing! Three correct answers in a row! You are on fire!");
+    } else if (state.streak >= 5 && state.streak % 5 === 0) {
+      showMotivationalToast("ok", "🚀 " + state.streak + "-Answer Super Streak!", "Unstoppable! What a superstar learner! (+" + gainedXP + " XP)", "feedback_correct.gif", "🏆");
+      playMotivationalClip("streak_5", "Unstoppable! Five in a row! What a superstar learner!");
+    } else if (st.attempts === 1) {
+      const pick = PRAISE_FIRST[Math.floor(Math.random() * PRAISE_FIRST.length)];
+      showMotivationalToast("ok", pick[1], pick[2], "feedback_correct.gif", "🌟");
+      playMotivationalClip(pick[0], pick[1] + " " + pick[2]);
+    } else {
+      const pick = PRAISE_PERSIST[Math.floor(Math.random() * PRAISE_PERSIST.length)];
+      showMotivationalToast("ok", pick[1], pick[2] + " (+" + gainedXP + " XP)", "feedback_correct.gif", "💪");
+      playMotivationalClip(pick[0], pick[1] + " " + pick[2]);
+    }
+
+    refreshCardUI(itemId);
+    updateLiveAnalytics();
+  }
+
+  function handleWrongAttempt(itemId, wrongSummary) {
+    const entry = itemLookup.get(itemId);
+    const st = getItemState(itemId);
+    state.streak = 0;
+    if (wrongSummary) st.wrongLog.push(wrongSummary);
+
+    const card = document.getElementById("card_" + itemId);
+    if (card) {
+      card.classList.remove("shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+    }
+    playSFX("wrong");
+
+    if (st.attempts >= 3) {
+      st.status = "revealed";
+      persist();
+      const revPick = Math.random() < 0.5 ? "reveal_1" : "reveal_2";
+      showMotivationalToast("reveal", "📖 Model Answer Revealed (3/3 Tries)", "Study the highlighted green answer and explanation carefully!", "feedback_retry.gif", "💡");
+      playMotivationalClip(revPick, "Nice effort! All three attempts are used. Review the green correct answer and explanation so you master it next time!");
+      refreshCardUI(itemId);
+    } else {
+      persist();
+      const hBox = document.getElementById("hint_" + itemId);
+      if (st.attempts === 1) {
+        st.hintsUsed = Math.max(st.hintsUsed || 0, 1);
+        hBox.innerHTML = `<strong>💡 Hint 1 (2 attempts remaining):</strong> ${esc(entry.it.hint1)}`;
+        hBox.classList.add("open");
+        const r1 = Math.random() < 0.5 ? "retry_1a" : "retry_1b";
+        showMotivationalToast("retry", "Good Try! Check Hint 1 💡", "Read the golden clue below — you have 2 attempts left!", "feedback_retry.gif", "💡");
+        playMotivationalClip(r1, "Good try! Check the golden hint below and give it another shot. You have two attempts left!");
+      } else if (st.attempts === 2) {
+        st.hintsUsed = 2;
+        hBox.innerHTML = `<strong>💡 Hint 1:</strong> ${esc(entry.it.hint1)}<br><strong>🔑 Guided Hint 2 (Final Attempt!):</strong> ${esc(entry.it.hint2)}`;
+        hBox.classList.add("open");
+        const r2 = Math.random() < 0.5 ? "retry_2a" : "retry_2b";
+        showMotivationalToast("retry", "Almost There! Final Attempt 🔑", "Use Guided Hint 2 carefully for your 3rd and final try!", "feedback_retry.gif", "🔑");
+        playMotivationalClip(r2, "Don't give up! Look closely at Hint Two—this is your third and final attempt!");
+      }
+      persist();
+      document.getElementById("dots_" + itemId).innerHTML = renderAttemptDots(st);
+    }
+    updateLiveAnalytics();
+  }
+
+  window.submitMCQ = function(itemId, optIdx) {
+    const entry = itemLookup.get(itemId);
+    const st = getItemState(itemId);
+    if (st.status === "correct" || st.status === "revealed") return;
+    const btn = document.getElementById(`opt_${itemId}_${optIdx}`);
+    if (btn && btn.disabled) return;
+
+    st.attempts += 1;
+    st.userVal = optIdx;
+    if (optIdx === entry.it.answer) {
+      handleCorrect(itemId);
+    } else {
+      if (btn) {
+        btn.classList.add("opt-wrong");
+        btn.disabled = true;
+      }
+      handleWrongAttempt(itemId, `Chose "${entry.it.options[optIdx]}"`);
+    }
+  };
+
+  window.submitTF = function(itemId, val) {
+    const entry = itemLookup.get(itemId);
+    const st = getItemState(itemId);
+    if (st.status === "correct" || st.status === "revealed") return;
+
+    st.attempts += 1;
+    st.userVal = val;
+    if (val === entry.it.answer) {
+      handleCorrect(itemId);
+    } else {
+      const wrongBtn = document.getElementById((val ? "tfT_" : "tfF_") + itemId);
+      if (wrongBtn) wrongBtn.classList.add("tf-wrong");
+      handleWrongAttempt(itemId, `Selected ${val ? "True" : "False"}`);
+    }
+  };
+
+  window.submitMatch = function(itemId) {
+    const entry = itemLookup.get(itemId);
+    const st = getItemState(itemId);
+    if (st.status === "correct" || st.status === "revealed") return;
+
+    const ans = entry.it.answer;
+    const vals = [];
+    let anyEmpty = false;
+    for (let i = 0; i < ans.length; i++) {
+      const sel = document.getElementById(`msel_${itemId}_${i}`);
+      if (!sel || sel.value === "") anyEmpty = true;
+      vals.push(sel && sel.value !== "" ? parseInt(sel.value, 10) : -1);
+    }
+    if (anyEmpty) {
+      showMotivationalToast("retry", "Complete All Brackets [ ]", "Please choose a letter for every row first!", "", "✏️");
+      return;
+    }
+
+    st.attempts += 1;
+    st.userVal = vals;
+    let allRight = true;
+    for (let i = 0; i < ans.length; i++) {
+      const brk = document.getElementById(`mbrk_${itemId}_${i}`);
+      const sel = document.getElementById(`msel_${itemId}_${i}`);
+      if (vals[i] === ans[i]) {
+        brk.classList.remove("locked-wrong");
+        brk.classList.add("locked-ok");
+        sel.disabled = true;
+      } else {
+        allRight = false;
+        brk.classList.add("locked-wrong");
+      }
+    }
+    if (allRight) handleCorrect(itemId);
+    else handleWrongAttempt(itemId, "Mismatched pairs in table");
+  };
+
+  const rearrangeOrders = new Map();
+
+  window.tapRearrangeChip = function(itemId, chipIdx) {
+    const st = getItemState(itemId);
+    if (st.status === "correct" || st.status === "revealed") return;
+    const order = rearrangeOrders.get(itemId) || [];
+    if (order.includes(chipIdx)) return;
+    order.push(chipIdx);
+    rearrangeOrders.set(itemId, order);
+    renderRearrangeLine(itemId);
+  };
+
+  window.removePlacedChip = function(itemId, posIdx) {
+    const st = getItemState(itemId);
+    if (st.status === "correct" || st.status === "revealed") return;
+    const order = rearrangeOrders.get(itemId) || [];
+    order.splice(posIdx, 1);
+    rearrangeOrders.set(itemId, order);
+    renderRearrangeLine(itemId);
+  };
+
+  window.clearRearrange = function(itemId) {
+    const st = getItemState(itemId);
+    if (st.status === "correct" || st.status === "revealed") return;
+    rearrangeOrders.set(itemId, []);
+    renderRearrangeLine(itemId);
+  };
+
+  function renderRearrangeLine(itemId) {
+    const order = rearrangeOrders.get(itemId) || [];
+    const bank = document.getElementById("rbank_" + itemId);
+    const line = document.getElementById("rline_" + itemId);
+    if (!bank || !line) return;
+    bank.querySelectorAll(".chunk-chip").forEach((btn, idx) => btn.classList.toggle("placed", order.includes(idx)));
+    if (order.length === 0) {
+      line.innerHTML = `<span class="rearrange-placeholder">Tap the phrase chips above to build your sentence here...</span>`;
+      return;
+    }
+    const punct = line.getAttribute("data-punct") ?? "";
+    line.innerHTML = order.map((chipIdx, pos) => {
+      const srcBtn = document.getElementById(`rchip_${itemId}_${chipIdx}`);
+      const txt = srcBtn ? srcBtn.getAttribute("data-clean") : "";
+      const isStart = srcBtn && srcBtn.getAttribute("data-isstart") === "1";
+      return `<button type="button" class="placed-chip ${isStart ? "start-placed" : ""}" onclick="removePlacedChip('${itemId}', ${pos})" title="Tap to remove">${esc(txt)} ✕</button>`;
+    }).join("") + `<strong style="font-size:18px;color:var(--navy);margin-left:3px;">${punct}</strong>`;
+  }
+
+  function normSent(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  window.submitRearrange = function(itemId) {
+    const entry = itemLookup.get(itemId);
+    const st = getItemState(itemId);
+    if (st.status === "correct" || st.status === "revealed") return;
+
+    const bank = document.getElementById("rbank_" + itemId);
+    const totalChips = bank ? bank.querySelectorAll(".chunk-chip").length : 0;
+    const order = rearrangeOrders.get(itemId) || [];
+    if (order.length < totalChips) {
+      showMotivationalToast("retry", "Place All Phrase Chips", "Tap all " + totalChips + " phrase parts to form a complete sentence first!", "", "🧩");
+      return;
+    }
+    const built = order.map(ci => document.getElementById(`rchip_${itemId}_${ci}`).getAttribute("data-clean")).join(entry.it.joinNoSpace ? "" : " ");
+    st.attempts += 1;
+    st.userVal = built;
+    if (normSent(built) === normSent(entry.it.answer)) handleCorrect(itemId);
+    else handleWrongAttempt(itemId, `Ordered as: "${built}"`);
+  };
+
+  window.selectWordBankChip = function(qNum, word, btnEl) {
+    document.querySelectorAll(`#wbank_${qNum} .wb-chip`).forEach(b => b.classList.remove("selected"));
+    if (selectedWbChip && selectedWbChip.btnEl === btnEl) {
+      selectedWbChip = null;
+      return;
+    }
+    btnEl.classList.add("selected");
+    selectedWbChip = { qNum, word, btnEl };
+  };
+
+  window.handleBlankSlotTap = function(itemId, slotIdx, qNum) {
+    if (!selectedWbChip || selectedWbChip.qNum !== qNum) return;
+    const inp = document.getElementById(`finp_${itemId}_${slotIdx}`);
+    if (inp && !inp.disabled) {
+      inp.value = selectedWbChip.word;
+      selectedWbChip.btnEl.classList.remove("selected");
+      selectedWbChip = null;
+      syncWordBankUsedState(qNum, itemId);
+    }
+  };
+
+  function syncWordBankUsedState(qNum, itemId) {
+    const entry = itemLookup.get(itemId);
+    if (!entry) return;
+    const count = Array.isArray(entry.it.answer) ? entry.it.answer.length : 1;
+    const usedWords = new Set();
+    for (let i = 0; i < count; i++) {
+      const inp = document.getElementById(`finp_${itemId}_${i}`);
+      if (inp && inp.value.trim()) usedWords.add(inp.value.trim().toLowerCase());
+    }
+    document.querySelectorAll(`#wbank_${qNum} .wb-chip`).forEach(b => {
+      b.classList.toggle("used", usedWords.has((b.getAttribute("data-word") || "").toLowerCase()));
+    });
+  }
+
+  window.tapOrthoLetter = function(itemId, letter) {
+    const st = getItemState(itemId);
+    if (st.status === "correct" || st.status === "revealed") return;
+    const inp = document.getElementById(`finp_${itemId}_0`);
+    if (inp && !inp.disabled) { inp.value = letter; inp.focus(); }
+  };
+
+  window.appendExpansionChip = function(itemId, phrase) {
+    const st = getItemState(itemId);
+    if (st.status === "correct" || st.status === "revealed") return;
+    const inp = document.getElementById(`finp_${itemId}_0`);
+    if (inp && !inp.disabled) {
+      const cur = inp.value.trim();
+      inp.value = cur ? (cur + " " + phrase) : phrase;
+    }
+  };
+
+  window.clearFillInputs = function(itemId, count) {
+    const st = getItemState(itemId);
+    if (st.status === "correct" || st.status === "revealed") return;
+    for (let i = 0; i < count; i++) {
+      const inp = document.getElementById(`finp_${itemId}_${i}`);
+      if (inp && !inp.disabled) {
+        inp.value = "";
+        document.getElementById(`slot_${itemId}_${i}`)?.classList.remove("slot-err");
+      }
+    }
+    const entry = itemLookup.get(itemId);
+    if (entry && isWordBankSection(entry.q)) syncWordBankUsedState(entry.q.qNum, itemId);
+  };
+
+  window.submitFill = function(itemId) {
+    const entry = itemLookup.get(itemId);
+    const st = getItemState(itemId);
+    if (st.status === "correct" || st.status === "revealed") return;
+
+    const answers = Array.isArray(entry.it.answer) ? entry.it.answer : [entry.it.answer];
+    const userInputs = [];
+    let anyBlank = false;
+    for (let i = 0; i < answers.length; i++) {
+      const inp = document.getElementById(`finp_${itemId}_${i}`);
+      const val = inp ? inp.value.trim() : "";
+      if (!val) anyBlank = true;
+      userInputs.push(val);
+    }
+    if (anyBlank) {
+      showMotivationalToast("retry", "Fill In the Bracket [ ]", "Please type or tap an answer inside every blank first!", "", "✍️");
+      return;
+    }
+
+    st.attempts += 1;
+    st.userVal = userInputs;
+
+    let allRight = true;
+    for (let i = 0; i < answers.length; i++) {
+      const slot = document.getElementById(`slot_${itemId}_${i}`);
+      const inp = document.getElementById(`finp_${itemId}_${i}`);
+      const expected = normSent(answers[i]);
+      const actual = normSent(userInputs[i]);
+      let isMatch = (actual === expected);
+
+      if (!isMatch && entry.it.helper && entry.it.helper.acceptedPatterns) {
+        const wordsCount = actual.split(" ").filter(Boolean).length;
+        const patOk = entry.it.helper.acceptedPatterns.some(rx => new RegExp(rx, "i").test(actual));
+        const forbidWill = entry.it.helper.forbidWill || (entry.q.qNum === 18 && entry.it.num === 2);
+        const noWillAfterIf = forbidWill ? !/\bwill\b/i.test(actual) : true;
+        if (wordsCount >= 3 && patOk && noWillAfterIf) isMatch = true;
+      }
+
+      if (isMatch) {
+        slot?.classList.remove("slot-err");
+        slot?.classList.add("slot-ok");
+        if (inp) inp.disabled = true;
+      } else {
+        allRight = false;
+        slot?.classList.add("slot-err");
+      }
+    }
+
+    if (allRight) handleCorrect(itemId);
+    else handleWrongAttempt(itemId, `Typed: "${userInputs.join(", ")}"`);
+  };
+
+  function refreshCardUI(itemId) {
+    const entry = itemLookup.get(itemId);
+    if (!entry) return;
+    const { q, it } = entry;
+    const st = getItemState(itemId);
+    const card = document.getElementById("card_" + itemId);
+    const dots = document.getElementById("dots_" + itemId);
+    const hbtn = document.getElementById("hbtn_" + itemId);
+    const exp = document.getElementById("exp_" + itemId);
+    if (dots) dots.innerHTML = renderAttemptDots(st);
+
+    const locked = (st.status === "correct" || st.status === "revealed");
+    if (!locked) return;
+
+    card.classList.toggle("state-correct", st.status === "correct");
+    card.classList.toggle("state-revealed", st.status === "revealed");
+    if (hbtn) hbtn.disabled = true;
+
+    const prefix = st.status === "correct"
+      ? `<strong>✅ Correct!</strong> `
+      : `<strong>🔑 Correct Answer Revealed (3/3 Attempts Used):</strong> `;
+    exp.className = "explain-drawer open " + (st.status === "revealed" ? "revealed-mode" : "");
+    exp.innerHTML = prefix + esc(it.explanation);
+
+    if (it.type === "mcq") {
+      it.options.forEach((_, oi) => {
+        const b = document.getElementById(`opt_${itemId}_${oi}`);
+        if (!b) return;
+        b.disabled = true;
+        if (oi === it.answer) b.classList.add("opt-correct");
+      });
+    } else if (it.type === "tf") {
+      const tB = document.getElementById("tfT_" + itemId);
+      const fB = document.getElementById("tfF_" + itemId);
+      if (tB) { tB.disabled = true; if (it.answer === true) tB.classList.add("tf-correct"); }
+      if (fB) { fB.disabled = true; if (it.answer === false) fB.classList.add("tf-correct"); }
+    } else if (it.type === "match") {
+      it.answer.forEach((ansIdx, li) => {
+        const sel = document.getElementById(`msel_${itemId}_${li}`);
+        const brk = document.getElementById(`mbrk_${itemId}_${li}`);
+        if (sel) { sel.value = String(ansIdx); sel.disabled = true; }
+        if (brk) { brk.classList.remove("locked-wrong"); brk.classList.add("locked-ok"); }
+      });
+      const chk = document.getElementById("chk_" + itemId);
+      if (chk) chk.disabled = true;
+    } else if (it.type === "rearrange") {
+      const line = document.getElementById("rline_" + itemId);
+      if (line) {
+        line.innerHTML = `<span style="color:var(--emerald-dark);font-weight:800;font-size:16px;">✓ ${esc(it.answer)}</span>`;
+      }
+      document.querySelectorAll(`#rbank_${itemId} .chunk-chip`).forEach(b => b.disabled = true);
+      document.getElementById("chk_" + itemId)?.setAttribute("disabled", "true");
+      document.getElementById("clr_" + itemId)?.setAttribute("disabled", "true");
+    } else if (it.type === "fill") {
+      const answers = Array.isArray(it.answer) ? it.answer : [it.answer];
+      answers.forEach((ansText, si) => {
+        const inp = document.getElementById(`finp_${itemId}_${si}`);
+        const slot = document.getElementById(`slot_${itemId}_${si}`);
+        if (inp) {
+          if (st.status === "revealed" || !inp.value.trim()) inp.value = ansText;
+          inp.disabled = true;
+        }
+        if (slot) { slot.classList.remove("slot-err"); slot.classList.add("slot-ok"); }
+      });
+      document.getElementById("chk_" + itemId)?.setAttribute("disabled", "true");
+      document.getElementById("clr_" + itemId)?.setAttribute("disabled", "true");
+      if (isWordBankSection(q)) syncWordBankUsedState(q.qNum, itemId);
+    }
+  }
+
+  // ===== REAL-TIME ANALYTICS & PURE-ENGLISH DIAGNOSTIC REPORT ENGINE =====
+  function computeDiagnostics() {
+    let completedCards = 0, firstTryCards = 0, totalHints = 0, totalReveals = 0, earnedPoints = 0, maxPoints = 0;
+
+    const skillStats = new Map();
+    for (const sk of (BANK_DATA.skills || [])) {
+      skillStats.set(sk.id, {
+        skill: sk, totalWeight: 0, earnedWeight: 0, firstTryWeight: 0,
+        attemptedItems: 0, totalItems: 0, revealedItems: [], multiAttemptItems: [], unattemptedItems: []
+      });
+    }
+
+    for (const [id, { q, it }] of itemLookup.entries()) {
+      const st = getItemState(id);
+      const skStat = skillStats.get(it.skillId);
+      if (!skStat) continue;
+      let weight = 1;
+      if (it.type === "match") weight = it.answer.length;
+      else if (it.type === "fill" && Array.isArray(it.answer)) weight = it.answer.length;
+
+      maxPoints += weight;
+      skStat.totalWeight += weight;
+      skStat.totalItems += 1;
+      totalHints += (st.hintsUsed || 0);
+
+      const labelRef = `Q${q.qNum}.${it.num}`;
+
+      if (st.status === "correct") {
+        completedCards += 1;
+        skStat.attemptedItems += 1;
+        const factor = st.attempts === 1 ? 1.0 : (st.attempts === 2 ? 0.75 : 0.5);
+        earnedPoints += weight * factor;
+        skStat.earnedWeight += weight * factor;
+        if (st.firstTry) {
+          firstTryCards += 1;
+          skStat.firstTryWeight += weight;
+        } else {
+          skStat.multiAttemptItems.push(`${labelRef} (${st.attempts} tries${st.hintsUsed ? ", hint used" : ""})`);
+        }
+      } else if (st.status === "revealed") {
+        completedCards += 1;
+        totalReveals += 1;
+        skStat.attemptedItems += 1;
+        skStat.revealedItems.push(labelRef);
+      } else {
+        if (st.attempts > 0) skStat.attemptedItems += 1;
+        skStat.unattemptedItems.push(labelRef);
+      }
+    }
+
+    return {
+      completedCards, totalCards: totalInteractiveCards, firstTryCards,
+      totalHints, totalReveals,
+      earnedPoints: Math.round(earnedPoints * 10) / 10, maxPoints, skillStats
+    };
+  }
+
+  function updateLiveAnalytics() {
+    const diag = computeDiagnostics();
+    const totalSkills = (BANK_DATA.skills || []).length;
+
+    document.getElementById("tbProgText").textContent = `${diag.completedCards} / ${diag.totalCards}`;
+    const pctDone = diag.totalCards ? Math.round((diag.completedCards / diag.totalCards) * 100) : 0;
+    document.getElementById("tbProgFill").style.width = pctDone + "%";
+    document.getElementById("tbXP").textContent = state.xp;
+    document.getElementById("tbStreak").textContent = state.streak;
+
+    const roadmapBody = document.getElementById("liveRoadmapBody");
+    let rmHtml = "", masteredCount = 0;
+    const strengths = [], weaknesses = [], actionSteps = [];
+    let detailRowsHtml = "";
+    const domainAgg = new Map();
+
+    for (const sk of (BANK_DATA.skills || [])) {
+      const st = diag.skillStats.get(sk.id);
+      const pct = st.totalWeight ? Math.round((st.earnedWeight / st.totalWeight) * 100) : 0;
+      const allDone = st.unattemptedItems.length === 0;
+      const anyDone = st.attemptedItems > 0;
+
+      if (!domainAgg.has(sk.domain)) domainAgg.set(sk.domain, { earned: 0, total: 0 });
+      const dObj = domainAgg.get(sk.domain);
+      dObj.earned += st.earnedWeight;
+      dObj.total += st.totalWeight;
+
+      let badgeHtml = `<span class="badge-pending">Not Started</span>`;
+      let whyAnalysis = "";
+
+      if (anyDone) {
+        if (pct >= 80 && allDone) {
+          masteredCount++;
+          badgeHtml = `<span class="badge-mastered">✓ MASTERED (${pct}%)</span>`;
+          whyAnalysis = `Strong mastery demonstrated! Achieved ${pct}% accuracy across ${sk.questions}${st.multiAttemptItems.length ? " (minor self-correction on " + st.multiAttemptItems.join(", ") + ")" : " with confident first-attempt accuracy"}.`;
+          strengths.push({ pct, html: `<strong>${esc(sk.name)} (${pct}% — Mastered):</strong> Accurate command of ${esc(sk.masteryGoal.toLowerCase())}` });
+        } else if (pct >= 60 && allDone) {
+          badgeHtml = `<span class="badge-developing">◐ DEVELOPING (${pct}%)</span>`;
+          const issues = [];
+          if (st.revealedItems.length) issues.push(`exhausted all 3 attempts on ${st.revealedItems.join(", ")}`);
+          if (st.multiAttemptItems.length) issues.push(`needed multiple tries/hints on ${st.multiAttemptItems.join(", ")}`);
+          whyAnalysis = `<strong>Why Not Fully Mastered:</strong> ${esc(sk.defaultWhyWeak)} Specifically, student ${issues.join(" and ")}.`;
+          weaknesses.push({ pct, sk, html: `<strong>${esc(sk.name)} (${pct}% — Developing):</strong> ${esc(sk.defaultWhyWeak)} <em>(Review items: ${[...st.revealedItems, ...st.multiAttemptItems].join(", ")})</em>` });
+          actionSteps.push({ pct, sk });
+        } else if (!allDone) {
+          badgeHtml = `<span class="badge-developing">⏳ In Progress (${st.totalItems - st.unattemptedItems.length}/${st.totalItems})</span>`;
+          const partialIssues = [];
+          if (st.revealedItems.length) partialIssues.push(`missed ${st.revealedItems.join(", ")} after 3 tries (${sk.defaultWhyWeak})`);
+          if (st.multiAttemptItems.length) partialIssues.push(`needed retries on ${st.multiAttemptItems.join(", ")}`);
+          whyAnalysis = partialIssues.length
+            ? `<strong>In Progress — Early Error Pattern:</strong> ${partialIssues.join("; ")}. Complete remaining items (${st.unattemptedItems.slice(0, 4).join(", ")}) for final mastery verdict.`
+            : `In progress (${pct}% so far). Complete ${st.unattemptedItems.slice(0, 4).join(", ")} to confirm mastery.`;
+          if (st.revealedItems.length > 0) {
+            weaknesses.push({ pct, sk, html: `<strong>${esc(sk.name)} (Needs Attention):</strong> Answer revealed after 3 attempts on ${st.revealedItems.join(", ")}. <em>Reason:</em> ${esc(sk.defaultWhyWeak)}` });
+            actionSteps.push({ pct, sk });
+          }
+        } else {
+          badgeHtml = `<span class="badge-notmastered">✗ NOT MASTERED (${pct}%)</span>`;
+          const failRefs = [...st.revealedItems, ...st.multiAttemptItems].join(", ");
+          whyAnalysis = `<strong>Why Not Mastered:</strong> ${esc(sk.defaultWhyWeak)} Student struggled on ${failRefs || sk.questions}, requiring answer reveals or repeated hints.`;
+          weaknesses.push({ pct, sk, html: `<strong>${esc(sk.name)} (${pct}% — Not Mastered):</strong> ${esc(sk.defaultWhyWeak)} <em>(Affected items: ${failRefs})</em>` });
+          actionSteps.push({ pct, sk });
+        }
+      } else {
+        whyAnalysis = `Not yet attempted (${sk.questions}). Complete this section to evaluate mastery of: ${esc(sk.masteryGoal)}`;
+      }
+
+      rmHtml += `<tr>
+        <td><strong>${esc(sk.unit)}</strong></td>
+        <td><strong>${esc(sk.name)}</strong><div style="font-size:12px;color:var(--sec);">${esc(sk.masteryGoal)}</div></td>
+        <td style="color:var(--crimson);font-weight:700;">${esc(sk.questions)}</td>
+        <td><strong>${Math.round(st.earnedWeight * 10) / 10} / ${st.totalWeight}</strong></td>
+        <td>${badgeHtml}</td>
+      </tr>`;
+
+      detailRowsHtml += `<tr>
+        <td><strong>${esc(sk.name)}</strong><div style="font-size:12px;color:var(--sec);">${esc(sk.unit)} · ${esc(sk.questions)}</div></td>
+        <td>${badgeHtml}</td>
+        <td><strong>${anyDone ? pct + "%" : "—"}</strong></td>
+        <td style="font-size:13px;line-height:1.45;">${whyAnalysis}</td>
+      </tr>`;
+    }
+
+    roadmapBody.innerHTML = rmHtml;
+    document.getElementById("repDetailedTableBody").innerHTML = detailRowsHtml;
+
+    const sName = (state.student.name || "").trim() || "Student";
+    const sClass = (state.student.cls || META.grade || "").trim();
+    const sSec = (state.student.sec || "").trim();
+    document.getElementById("repStudentLine").textContent =
+      `Student: ${sName}  |  Class: ${sClass}${sSec ? " (" + sSec + ")" : ""}  |  Date: ${state.student.date || ""}  |  Completed: ${diag.completedCards}/${diag.totalCards} items`;
+
+    const overallPct = diag.maxPoints ? Math.round((diag.earnedPoints / diag.maxPoints) * 100) : 0;
+    const firstTryPct = diag.completedCards ? Math.round((diag.firstTryCards / diag.completedCards) * 100) : 0;
+
+    document.getElementById("kpiAccuracy").textContent = diag.completedCards ? (firstTryPct + "%") : "0%";
+    document.getElementById("kpiFinalScore").textContent = `${diag.earnedPoints} / ${diag.maxPoints} (${overallPct}%)`;
+    document.getElementById("kpiMasteredSkills").textContent = `${masteredCount} / ${totalSkills}`;
+    document.getElementById("kpiHintsReveals").textContent = `${diag.totalHints} / ${diag.totalReveals}`;
+
+    const verdictEl = document.getElementById("repOverallVerdict");
+    if (diag.completedCards === 0) {
+      verdictEl.className = "rep-verdict-pill verdict-developing";
+      verdictEl.textContent = "AWAITING RESPONSES";
+    } else if (diag.completedCards < diag.totalCards) {
+      const liveAttemptedPct = computeAttemptedAccuracyPct();
+      verdictEl.className = "rep-verdict-pill " + (liveAttemptedPct >= 80 ? "verdict-mastered" : (liveAttemptedPct >= 60 ? "verdict-developing" : "verdict-notmastered"));
+      verdictEl.textContent = `IN PROGRESS (${diag.completedCards}/${diag.totalCards}) · Current Pace: ${liveAttemptedPct >= 80 ? "MASTERED" : (liveAttemptedPct >= 60 ? "DEVELOPING" : "NEEDS SUPPORT")}`;
+    } else if (overallPct >= 80) {
+      verdictEl.className = "rep-verdict-pill verdict-mastered";
+      verdictEl.textContent = `✓ OVERALL STATUS: MASTERED (${overallPct}%)`;
+    } else if (overallPct >= 60) {
+      verdictEl.className = "rep-verdict-pill verdict-developing";
+      verdictEl.textContent = `◐ PARTIALLY MASTERED — DEVELOPING (${overallPct}%)`;
+    } else {
+      verdictEl.className = "rep-verdict-pill verdict-notmastered";
+      verdictEl.textContent = `✗ NOT YET MASTERED — INTERVENTION REQUIRED (${overallPct}%)`;
+    }
+
+    document.getElementById("domainBarsContainer").innerHTML = Array.from(domainAgg.entries()).map(([dName, dVal]) => {
+      const dp = dVal.total ? Math.round((dVal.earned / dVal.total) * 100) : 0;
+      let color = "#dc2626", label = "Not Mastered";
+      if (dp >= 80) { color = "#0d5c46"; label = "Mastered (A)"; }
+      else if (dp >= 65) { color = "#1d4ed8"; label = "Developing (B)"; }
+      else if (dp >= 50) { color = "#ea580c"; label = "Emerging (C)"; }
+      return `<div class="domain-row">
+        <div class="domain-name">${esc(dName)}</div>
+        <div class="domain-track"><div class="domain-fill" style="width:${dp}%;background:${color};"></div></div>
+        <div class="domain-grade" style="color:${color};">${dp}% · ${label}</div>
+      </div>`;
+    }).join("");
+
+    const strEl = document.getElementById("repStrengthsList");
+    if (strengths.length > 0) {
+      strengths.sort((a, b) => b.pct - a.pct);
+      strEl.innerHTML = strengths.map(s => `<li>${s.html}</li>`).join("");
+    } else {
+      strEl.innerHTML = `<li>Complete skill sections with ≥80% accuracy to unlock your mastered strengths profile!</li>`;
+    }
+
+    const wkEl = document.getElementById("repWeaknessesList");
+    if (weaknesses.length > 0) {
+      weaknesses.sort((a, b) => a.pct - b.pct);
+      wkEl.innerHTML = weaknesses.map(w => `<li>${w.html}</li>`).join("");
+    } else if (diag.completedCards === diag.totalCards) {
+      wkEl.innerHTML = `<li style="color:#166534;font-weight:700;">Zero weaknesses detected! Every curriculum skill was mastered at ≥80%!</li>`;
+    } else {
+      wkEl.innerHTML = `<li>No weak skills flagged yet. Any skill below 80% or requiring 3-attempt answer reveals will be diagnosed here with exact reasons.</li>`;
+    }
+
+    const actEl = document.getElementById("repActionList");
+    if (actionSteps.length > 0) {
+      actionSteps.sort((a, b) => a.pct - b.pct);
+      actEl.innerHTML = actionSteps.map((item, idx) =>
+        `<li><strong>Priority ${idx + 1} — ${esc(item.sk.name)} (${esc(item.sk.unit)}):</strong> ${esc(item.sk.actionPlan)}</li>`
+      ).join("");
+    } else if (diag.completedCards === diag.totalCards) {
+      actEl.innerHTML = `<li><strong>Enrichment Challenge:</strong> Excellent mastery achieved across all target skills! Practice writing your own short paragraph applying the key grammar and vocabulary from ${esc(META.units || "this booklet")}.</li>`;
+    } else {
+      actEl.innerHTML = `<li><strong>Complete Remaining Sections:</strong> Answer the remaining ${diag.totalCards - diag.completedCards} items so the diagnostic engine can generate your prioritized study roadmap.</li>`;
+    }
+
+    syncScormScore(overallPct, diag.completedCards === diag.totalCards);
+  }
+
+  function computeAttemptedAccuracyPct() {
+    let earned = 0, poss = 0;
+    for (const [id, { it }] of itemLookup.entries()) {
+      const st = getItemState(id);
+      if (st.status === "correct" || st.status === "revealed") {
+        let w = 1;
+        if (it.type === "match") w = it.answer.length;
+        else if (it.type === "fill" && Array.isArray(it.answer)) w = it.answer.length;
+        poss += w;
+        if (st.status === "correct") earned += w * (st.attempts === 1 ? 1.0 : (st.attempts === 2 ? 0.75 : 0.5));
+      }
+    }
+    return poss ? Math.round((earned / poss) * 100) : 0;
+  }
+
+  // ===== ONE-QUESTION-PER-SCREEN + UNIFORM CARD SIZE ENGINE =====
+  let reportOpen = false;
+  const ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';
+
+  function quizCards() {
+    return Array.from(document.querySelectorAll("#questionsContainer .item-card")).filter(c => !c.dataset.excluded);
+  }
+
+  function fitCard() {
+    const bar = document.querySelector(".topbar")?.offsetHeight || 60;
+    const reserve = window.innerWidth <= 768 ? 215 : 175;
+    const height = Math.max(290, Math.min(500, window.innerHeight - bar - reserve));
+    document.documentElement.style.setProperty("--card-h", height + "px");
+    document.documentElement.style.setProperty("--bar-h", bar + "px");
+  }
+  window.addEventListener("resize", fitCard);
+
+  function applyViewMode() {
+    fitCard();
+    const cards = quizCards();
+    state.stepIdx = Math.max(0, Math.min(cards.length - 1, state.stepIdx || 0));
+    const current = cards[state.stepIdx];
+    const section = current ? current.closest(".q-section") : null;
+    document.querySelectorAll("#questionsContainer .q-section").forEach(s => s.classList.toggle("hidden-by-mode", s !== section));
+    document.querySelectorAll("#questionsContainer .item-card").forEach(c => c.classList.toggle("hidden-by-mode", c !== current));
+    const passage = section && section.querySelector("details.passage-card");
+    if (current) {
+      const extras = [passage, section.querySelector(".wordbank-box")].filter(Boolean);
+      if (extras.length) current.prepend(...extras);
+    }
+    if (passage) {
+      const first = cards.find(c => c.closest(".q-section") === section) === current;
+      passage.open = first && section.dataset.openPassage === "1";
+    }
+    document.body.classList.toggle("report-open", reportOpen);
+    document.body.classList.toggle("past-first", state.stepIdx > 0);
+    document.getElementById("stepperNav").classList.add("active");
+    document.getElementById("stepIndicator").textContent = `${cards.length ? state.stepIdx + 1 : 0} / ${cards.length}`;
+    document.getElementById("prevStepBtn").disabled = (state.stepIdx === 0);
+    const isLast = state.stepIdx === cards.length - 1;
+    document.getElementById("nextStepBtn").innerHTML = `<span>${isLast ? "Finish" : "Next"}</span>${ARROW_SVG}`;
+  }
+
+  function showQuiz() {
+    reportOpen = false;
+    stopAllAudio();
+    applyViewMode();
+    persist();
+    const card = quizCards()[state.stepIdx];
+    if (card) card.scrollTop = 0;
+    const target = state.stepIdx > 0 && card ? card.closest(".q-section") : document.querySelector(".paper-sheet");
+    target?.scrollIntoView({ behavior: "auto", block: "start" });
+  }
+
+  window.backToQuiz = showQuiz;
+
+  window.stepSection = function(delta) {
+    if (state.stepIdx + delta >= quizCards().length) {
+      scrollToReport(true);
+      return;
+    }
+    state.stepIdx = Math.max(0, state.stepIdx + delta);
+    showQuiz();
+  };
+
+  window.scrollToReport = function(announce = false) {
+    updateLiveAnalytics();
+    reportOpen = true;
+    stopAllAudio();
+    applyViewMode();
+    const rep = document.getElementById("diagnosticReportSection");
+    if (rep) rep.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (announce) {
+      playSFX("fanfare");
+      launchConfetti(90);
+      const diag = computeDiagnostics();
+      const pct = diag.maxPoints ? Math.round((diag.earnedPoints / diag.maxPoints) * 100) : 0;
+      if (pct >= 80) {
+        playMotivationalClip("report_mastered", "Congratulations! You achieved overall mastery! Review your personalized English diagnostic report below.");
+      } else {
+        playMotivationalClip("report_developing", "Great effort completing your practice! Check your diagnostic report to see your strengths and the exact skills to focus on next.");
+      }
+    }
+  };
+
+  window.practiceWeakQuestions = function() {
+    const weakIds = [];
+    for (const [id] of itemLookup.entries()) {
+      const st = getItemState(id);
+      if (st.status === "revealed" || (st.status === "correct" && !st.firstTry)) weakIds.push(id);
+    }
+    if (weakIds.length === 0) {
+      showMotivationalToast("ok", "No Weak Questions Recorded Yet!", "Answer questions first—any item needing hints, retries, or reveals can be re-practiced here!", "", "🌟");
+      return;
+    }
+    for (const id of weakIds) {
+      state.items[id] = { attempts: 0, status: "pending", firstTry: false, hintsUsed: 0, userVal: null, wrongLog: [] };
+      rearrangeOrders.delete(id);
+    }
+    state.stepIdx = 0;
+    state.weakFilter = true;
+    persist();
+    renderAllQuestions();
+
+    const weakSet = new Set(weakIds);
+    document.querySelectorAll("#questionsContainer .item-card").forEach(card => {
+      if (!weakSet.has(card.id.replace("card_", ""))) card.dataset.excluded = "1";
+    });
+    reportOpen = false;
+    applyViewMode();
+    document.getElementById("weakFilterBanner").classList.add("active");
+    updateLiveAnalytics();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.exitWeakFilter = function() {
+    state.weakFilter = false;
+    state.stepIdx = 0;
+    reportOpen = false;
+    persist();
+    document.getElementById("weakFilterBanner").classList.remove("active");
+    renderAllQuestions();
+    applyViewMode();
+    updateLiveAnalytics();
+  };
+
+  window.printReportOnly = function() {
+    document.querySelectorAll(".q-section").forEach(s => s.classList.add("hide-on-print"));
+    window.print();
+    setTimeout(() => {
+      document.querySelectorAll(".q-section").forEach(s => s.classList.remove("hide-on-print"));
+    }, 800);
+  };
+
+  window.saveStudentInfo = function() {
+    state.student.name = document.getElementById("stName").value;
+    state.student.cls = document.getElementById("stClass").value;
+    state.student.sec = document.getElementById("stSec").value;
+    state.student.date = document.getElementById("stDate").value;
+    persist();
+    updateLiveAnalytics();
+  };
+
+  window.toggleMute = function() {
+    state.muted = !state.muted;
+    if (state.muted) stopAllAudio();
+    document.getElementById("muteBtn").textContent = state.muted ? "🔇 Muted" : "🔊 Sound On";
+    persist();
+  };
+
+  window.resetAllProgress = function() {
+    if (!confirm("Reset all answers and start fresh?")) return;
+    stopAllAudio();
+    state.xp = 0;
+    state.streak = 0;
+    state.items = {};
+    state.weakFilter = false;
+    rearrangeOrders.clear();
+    state.stepIdx = 0;
+    reportOpen = false;
+    persist();
+    document.getElementById("weakFilterBanner").classList.remove("active");
+    renderAllQuestions();
+    applyViewMode();
+    updateLiveAnalytics();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  
+  // ===== 3D PICTURE DICTIONARY MODAL & WORD-LEVEL REARRANGE SUPPORT =====
+  window.openVocabDict = function() {
+    document.getElementById("vocabDictModal").classList.add("open");
+    const firstTab = document.querySelector("#vocabDictModal .dict-tab");
+    renderVocabDict("ALL", firstTab);
+  };
+  window.closeVocabDict = function() {
+    stopAllAudio();
+    document.getElementById("vocabDictModal").classList.remove("open");
+  };
+  window.renderVocabDict = function(unitFilter, btnEl) {
+    document.querySelectorAll("#vocabDictModal .dict-tab").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    const list = (BANK_DATA.vocabDictionary || []).filter(w => unitFilter === "ALL" || w.unit === unitFilter);
+    const grid = document.getElementById("vocabDictGrid");
+    grid.innerHTML = list.map((w, idx) => {
+      const spoken = esc(w.word + ". " + w.meaning).replace(/'/g, "&#39;");
+      const audId = "dict_" + String(idx + 1).padStart(2, "0");
+      return `<div class="dict-card">
+        <img src="${imgSrc("vocab/" + w.img)}" alt="${esc(w.word)}" loading="lazy">
+        <div class="dict-card-body">
+          <div class="dict-word">${esc(w.word)}</div>
+          <div class="dict-meta">${esc(w.unit)} · ${esc(w.pos)} · ${esc(w.syl)}</div>
+          <div class="dict-meaning">${esc(w.meaning)}</div>
+          <button type="button" class="listen-btn" style="min-height:28px;padding:3px 10px;font-size:11.5px;" onclick="playQuestionAudio(this, '${audId}', '${spoken}')">
+            <span>🔊 Listen</span><span class="eq-bars"><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      </div>`;
+    }).join("");
+  };
+
+  // ===== GOOGLE AI STUDIO MODAL CONTROLS =====
+  window.openAIModal = function() {
+    document.getElementById("aiVoiceSelect").value = state.aiVoice || "Kore";
+    document.getElementById("aiKeyInput").value = state.aiKey || "";
+    document.getElementById("aiModal").classList.add("open");
+  };
+  window.closeAIModal = function() {
+    document.getElementById("aiModal").classList.remove("open");
+  };
+  window.saveAISettings = function() {
+    state.aiVoice = document.getElementById("aiVoiceSelect").value;
+    state.aiKey = document.getElementById("aiKeyInput").value.trim();
+    document.getElementById("aiVoiceBtn").classList.toggle("ai-active", Boolean(state.aiKey));
+    persist();
+    closeAIModal();
+    showMotivationalToast("ok", "🎙️ Voice Engine Ready", state.aiKey ? ("Connected to Google AI Studio (" + state.aiVoice + ")!") : "Using built-in Studio Neural Voice Engine!", "", "🎙️");
+  };
+  window.testMotivationalVoice = function() {
+    state.aiVoice = document.getElementById("aiVoiceSelect").value;
+    state.aiKey = document.getElementById("aiKeyInput").value.trim();
+    playMotivationalClip("praise_1", "Outstanding work, champion! You nailed it on your very first try!", "Say cheerfully and enthusiastically");
+  };
+
+  // ===== SCORM 1.2 OPTIONAL BRIDGE =====
+  let scormAPI = null;
+  function findSCORM(win) {
+    let tries = 0;
+    while (win && !win.API && win.parent && win.parent !== win && tries < 10) { tries++; win = win.parent; }
+    return win ? win.API : null;
+  }
+  function initScorm() {
+    try {
+      scormAPI = findSCORM(window) || (window.opener ? findSCORM(window.opener) : null);
+      if (scormAPI) scormAPI.LMSInitialize("");
+    } catch (e) {}
+  }
+  function syncScormScore(scorePct, isComplete) {
+    if (!scormAPI) return;
+    try {
+      scormAPI.LMSSetValue("cmi.core.score.min", "0");
+      scormAPI.LMSSetValue("cmi.core.score.max", "100");
+      scormAPI.LMSSetValue("cmi.core.score.raw", String(scorePct));
+      scormAPI.LMSSetValue("cmi.core.lesson_status", isComplete ? (scorePct >= 80 ? "passed" : "completed") : "incomplete");
+      scormAPI.LMSCommit("");
+    } catch (e) {}
+  }
+
+  // ===== BOOTSTRAP APPLICATION =====
+  function init() {
+    const logoUrl = imgSrc("logo.png");
+    document.getElementById("topLogoImg").src = logoUrl;
+    document.getElementById("mainLogoImg").src = logoUrl;
+    document.getElementById("repLogoImg").src = logoUrl;
+
+    // Populate dynamic institutional metadata from BANK_DATA.meta
+    if (META.school) document.getElementById("hdrSchool").textContent = META.school;
+    if (META.subject || META.exam_title) {
+      document.getElementById("hdrTitle").textContent = [META.subject, META.exam_title].filter(Boolean).join(" — ");
+    }
+    const metaParts = [META.grade, META.book, META.units, META.term].filter(Boolean);
+    document.getElementById("hdrMeta").textContent = metaParts.join(" · ");
+    document.getElementById("repSchoolTitle").textContent = (META.reportSchool || META.school || "AJYAL AL-MAWAHEB PRIVATE SCHOOLS").toUpperCase();
+    document.getElementById("repHeroSub").textContent =
+      `Diagnostic Mastery & Learning Analytics Report · ${[META.grade, META.book, META.units].filter(Boolean).join(" · ")}`;
+    document.getElementById("roadmapBanner").textContent =
+      `${[META.book, META.units].filter(Boolean).join(" — ")} — Live Learning & Skills Mastery Roadmap`;
+    const skillCount = (BANK_DATA.skills || []).length;
+    document.getElementById("roadmapNote").textContent =
+      `Automatically updates in real time as you complete each question across the ${skillCount} curriculum skills.`;
+
+    document.getElementById("stName").value = state.student.name || "";
+    document.getElementById("stClass").value = state.student.cls || META.grade || "";
+    document.getElementById("stSec").value = state.student.sec || "";
+    document.getElementById("stDate").value = state.student.date || new Date().toISOString().slice(0, 10);
+    document.getElementById("muteBtn").textContent = state.muted ? "🔇 Muted" : "🔊 Sound On";
+    document.getElementById("aiVoiceBtn").classList.toggle("ai-active", Boolean(state.aiKey));
+
+    initScorm();
+    renderAllQuestions();
+    applyViewMode();
+    updateLiveAnalytics();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
